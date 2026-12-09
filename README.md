@@ -10,8 +10,9 @@ Every bug in the game is proven: its test fails on the code as shown and
 passes once that one line is fixed. CI checks this for every snippet on every
 push.
 
-**Status:** step 0 of 10, the design. The snippet format, the bug types and
-three hand-written example snippets are done; the game comes in step 4.
+**Status:** step 1 of 10, the generation pipeline. The design, the snippet
+format and three hand-written example snippets are done; the game comes in
+step 4.
 
 ## The idea
 
@@ -32,8 +33,30 @@ git clone https://github.com/Yashvardhan0505/spot-the-bug.git
 cd spot-the-bug
 pip install -r requirements.txt
 python tools/check_snippets.py      # every snippet's bug is real and its fix works
-python -m unittest discover tests   # the checker rejects bad snippets
+python -m unittest discover tests   # the checker rejects bad snippets; the pipeline's tests
 ```
+
+## Run the pipeline
+
+The pipeline asks AI models to solve coding problems and keeps the wrong
+answers. Their code runs only inside a locked-down Docker container, so you
+need [Docker](https://docs.docker.com/get-docker/) running, plus free API keys:
+
+1. Create a key at [Google AI Studio](https://aistudio.google.com/apikey)
+   and one at [Groq](https://console.groq.com/keys).
+2. Copy `.env.example` to `.env` and paste the keys in. `.env` is never
+   committed.
+3. See which models your keys can use, then run:
+
+```sh
+python -m pipeline.models
+python -m pipeline.generate --models groq:llama-3.1-8b-instant gemini:gemini-2.5-flash-lite     --out data/runs/run-1.jsonl --target 200
+python -m pipeline.generate --summary data/runs/run-1.jsonl
+```
+
+It logs every attempt to the `--out` file, and running the same command
+again continues where it stopped (useful when a free daily limit runs out).
+How it works is in [docs/DESIGN.md](docs/DESIGN.md#the-generation-pipeline-step-1).
 
 ## Layout
 
@@ -43,6 +66,9 @@ python -m unittest discover tests   # the checker rejects bad snippets
 | [`schema/snippet.schema.json`](schema/snippet.schema.json) | The snippet format as a JSON Schema |
 | [`snippets/`](snippets) | One JSON file per snippet |
 | [`tools/check_snippets.py`](tools/check_snippets.py) | Checks each snippet: format, bug fails, fix passes |
+| [`pipeline/`](pipeline) | Problems, model clients, the Docker sandbox, and `generate` |
+| [`problems/`](problems) | HumanEval and MBPP, with [credits](problems/CREDITS.md) |
+| `data/runs/` | One log per pipeline run: every attempt and its result |
 
 ## Roadmap
 

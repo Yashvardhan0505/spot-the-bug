@@ -202,7 +202,7 @@ class SandboxTest(unittest.TestCase):
             p = by_id[(f"humaneval-{i}", "python")]
             code = (t["prompt"] + t["canonical_solution"]).splitlines()
             self.assertEqual(run("python", code + list(p.tests), sandbox=True)[0], "pass", p.id)
-        mbpp = [json.loads(l) for l in (ROOT / "problems" / "mbpp.jsonl").open(encoding="utf-8")]
+        mbpp = [json.loads(l) for l in (ROOT / "problems" / "mbpp.jsonl").read_text(encoding="utf-8").splitlines()]
         for t in random.Random(7).sample(mbpp, 10):
             p = by_id[(f"mbpp-{t['task_id']}", "python")]
             self.assertEqual(run("python", t["code"].splitlines() + list(p.tests), sandbox=True)[0], "pass", p.id)
