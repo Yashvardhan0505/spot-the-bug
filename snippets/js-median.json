@@ -1,0 +1,33 @@
+{
+  "id": "js-median",
+  "public": {
+    "language": "javascript",
+    "task": "Return the median of a list of numbers: the middle value, or the mean of the two middle values.",
+    "code": [
+      "function median(values) {",
+      "  // Sort a copy so the caller's array is left alone.",
+      "  const sorted = [...values].sort();",
+      "  const mid = Math.floor(sorted.length / 2);",
+      "  return sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 3,
+    "fixed_line": "  const sorted = [...values].sort((a, b) => a - b);",
+    "bug_type": "wrong-api",
+    "explanation": "Array.prototype.sort() with no compare function sorts items as text, not numbers, so [10, 9, 2] becomes [10, 2, 9] and the median comes out as 2 instead of 9. It looks right for small positive whole numbers, which is why a test with 1 to 9 misses it, but 10 sorts before 2 as text, and negatives and decimals go wrong too. Numbers need the compare function (a, b) => a - b.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.strictEqual(median([3, 1, 2]), 2);",
+      "assert.strictEqual(median([10, 9, 2]), 9);",
+      "assert.strictEqual(median([1, 2, 3, 4]), 2.5);"
+    ],
+    "source": {
+      "problem": "hand-written",
+      "license": "original",
+      "model": "hand-written",
+      "date": "2026-12-09"
+    }
+  }
+}

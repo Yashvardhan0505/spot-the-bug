@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Yashvardhan0505/spot-the-bug/schema/snippet.schema.json",
+  "title": "Spot the Bug snippet",
+  "description": "One snippet with exactly one faulty line. Only 'public' may ever be sent to a browser; see docs/DESIGN.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "public", "secret"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(py|js)-[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Same as the file name without .json; starts with the language."
+    },
+    "public": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["language", "task", "code"],
+      "properties": {
+        "language": { "enum": ["python", "javascript"] },
+        "task": { "type": "string", "minLength": 10, "maxLength": 200 },
+        "code": {
+          "type": "array",
+          "description": "One string per line, without newlines. Short enough to read in a game round.",
+          "minItems": 3,
+          "maxItems": 30,
+          "items": { "type": "string", "pattern": "^[^\\n\\r]*$" }
+        }
+      }
+    },
+    "secret": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["faulty_line", "fixed_line", "bug_type", "explanation", "proof_test", "source"],
+      "properties": {
+        "faulty_line": { "type": "integer", "minimum": 1 },
+        "fixed_line": { "type": "string", "pattern": "^[^\\n\\r]*$" },
+        "bug_type": {
+          "enum": ["off-by-one", "edge-case", "logic", "wrong-api", "security", "performance"]
+        },
+        "explanation": { "type": "string", "minLength": 20, "maxLength": 600 },
+        "proof_test": {
+          "type": "array",
+          "description": "Lines run after the code; the run must exit with an error when the code is wrong.",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[^\\n\\r]*$" }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["problem", "license", "model", "date"],
+          "properties": {
+            "problem": { "type": "string", "minLength": 1 },
+            "license": { "type": "string", "minLength": 1 },
+            "model": { "type": "string", "minLength": 1 },
+            "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+          }
+        }
+      }
+    }
+  }
+}

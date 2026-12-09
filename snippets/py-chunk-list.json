@@ -1,0 +1,32 @@
+{
+  "id": "py-chunk-list",
+  "public": {
+    "language": "python",
+    "task": "Split a list into consecutive chunks of a given size; the last chunk may be shorter.",
+    "code": [
+      "def chunk(items, size):",
+      "    \"\"\"Split items into lists of at most `size` items, keeping their order.\"\"\"",
+      "    chunks = []",
+      "    for start in range(0, len(items) - size, size):",
+      "        chunks.append(items[start:start + size])",
+      "    return chunks"
+    ]
+  },
+  "secret": {
+    "faulty_line": 4,
+    "fixed_line": "    for start in range(0, len(items), size):",
+    "bug_type": "off-by-one",
+    "explanation": "The loop stops one chunk too early: range() already excludes its end, so subtracting size drops the last chunk. chunk([1, 2, 3, 4, 5], 2) returns [[1, 2], [3, 4]] and loses the 5. The end should be len(items).",
+    "proof_test": [
+      "assert chunk([1, 2, 3, 4, 5], 2) == [[1, 2], [3, 4], [5]]",
+      "assert chunk([1, 2, 3, 4], 2) == [[1, 2], [3, 4]]",
+      "assert chunk([], 3) == []"
+    ],
+    "source": {
+      "problem": "hand-written",
+      "license": "original",
+      "model": "hand-written",
+      "date": "2026-12-09"
+    }
+  }
+}

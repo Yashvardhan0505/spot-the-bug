@@ -1,0 +1,30 @@
+{
+  "id": "py-tail-lines",
+  "public": {
+    "language": "python",
+    "task": "Return the last n lines of a text, or every line if it has fewer than n.",
+    "code": [
+      "def tail(text, n):",
+      "    \"\"\"Return the last n lines of text, or every line if there are fewer than n.\"\"\"",
+      "    lines = text.splitlines()",
+      "    return lines[-n:]"
+    ]
+  },
+  "secret": {
+    "faulty_line": 4,
+    "fixed_line": "    return lines[max(len(lines) - n, 0):]",
+    "bug_type": "edge-case",
+    "explanation": "It works for every n except 0. In Python -0 is just 0, so lines[-0:] is lines[0:], the whole list. tail(text, 0) returns every line instead of none. Counting from the front, len(lines) - n, has no such special case.",
+    "proof_test": [
+      "assert tail(\"a\\nb\\nc\", 2) == [\"b\", \"c\"]",
+      "assert tail(\"a\\nb\", 5) == [\"a\", \"b\"]",
+      "assert tail(\"a\\nb\\nc\", 0) == []"
+    ],
+    "source": {
+      "problem": "hand-written",
+      "license": "original",
+      "model": "hand-written",
+      "date": "2026-12-09"
+    }
+  }
+}
