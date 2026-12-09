@@ -5,9 +5,8 @@
 
 For each snippet: it matches the schema, its id matches its file name, the
 proof test fails on the code as shown (with a wrong answer or a runtime
-error, not a typo),
-and passes once the faulty line is replaced by the fix. Exits 1 if any
-snippet has a problem.
+error, not a typo), and passes once the faulty line is replaced by the fix.
+Exits 1 if any snippet has a problem.
 """
 
 import json
@@ -22,9 +21,12 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "schema" / "snippet.schema.json"
 TIMEOUT = 10  # seconds per run; a hang counts as a failure, never a stuck build
-RUNNERS = {  # language -> (command, file extension); -I: ignore the user's Python setup
-    "python": ([sys.executable, "-I"], ".py"),
-    "javascript": (["node"], ".js"),
+RUNNERS = {  # language -> (command, file extension)
+    # -I ignores the user's Python setup; -X utf8 makes errors UTF-8 on Windows
+    # too, or an accented character would hide which error it was.
+    "python": ([sys.executable, "-I", "-X", "utf8"], ".py"),
+    # .cjs is always CommonJS (require works), whatever package.json is above.
+    "javascript": (["node"], ".cjs"),
 }
 PREFIX = {"python": "py-", "javascript": "js-"}
 
@@ -47,8 +49,10 @@ def run(language, lines):
         # snippets, but AI-written code must run in a container with no
         # network before the pipeline (step 1) uses this.
         try:
-            done = subprocess.run(command + [str(path)], cwd=tmp, capture_output=True,
-                                  text=True, encoding="utf-8", timeout=TIMEOUT)
+            # stdin closed: code that reads input gets nothing, instead of waiting for a keyboard.
+            done = subprocess.run(command + [str(path)], cwd=tmp, stdin=subprocess.DEVNULL,
+                                  capture_output=True, text=True, encoding="utf-8",
+                                  errors="replace", timeout=TIMEOUT)
         except subprocess.TimeoutExpired:
             return "wrong", f"timed out after {TIMEOUT} s"
     output = (done.stderr or done.stdout).strip()
