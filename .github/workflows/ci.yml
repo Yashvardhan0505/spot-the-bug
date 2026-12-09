@@ -13,7 +13,9 @@ jobs:
         with:
           node-version: "24"
       - run: pip install -r requirements.txt
-      - name: the checker rejects bad snippets
+      - name: pull the sandbox images
+        run: docker pull -q python:3.14-slim && docker pull -q node:24-slim
+      - name: the checker and the pipeline (sandbox tests run in Docker)
         run: python -m unittest discover tests -v
       - name: every snippet's bug is real, and its fix works
         run: python tools/check_snippets.py
