@@ -147,6 +147,7 @@ class ModelsTest(unittest.TestCase):
 
     def test_rate_limit_is_waited_out(self):
         limited = urllib.error.HTTPError("u", 429, "slow down", {"Retry-After": "1"}, io.BytesIO(b""))
+        self.addCleanup(limited.close)
         ok = {"choices": [{"message": {"content": "done"}}]}
         with mock.patch.dict("os.environ", {"GROQ_API_KEY": "k"}), \
                 mock.patch.object(models, "_post", side_effect=[limited, ok]) as post, \
@@ -157,6 +158,7 @@ class ModelsTest(unittest.TestCase):
 
     def test_bad_key_is_not_retried(self):
         forbidden = urllib.error.HTTPError("u", 401, "no", {}, io.BytesIO(b"invalid key"))
+        self.addCleanup(forbidden.close)
         with mock.patch.dict("os.environ", {"GROQ_API_KEY": "k"}), \
                 mock.patch.object(models, "_post", side_effect=forbidden) as post:
             with self.assertRaises(RuntimeError):

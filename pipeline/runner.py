@@ -7,6 +7,7 @@ directly on this machine; only the hand-written snippets in snippets/ may
 do that.
 """
 
+import os
 import re
 import shutil
 import subprocess
@@ -36,8 +37,12 @@ def run(language, lines, *, sandbox, timeout=10):
     "timeout"; output is the program's error output."""
     command, ext, image = LANGUAGES[language]
     with tempfile.TemporaryDirectory() as tmp:
-        (Path(tmp) / f"main{ext}").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        main = Path(tmp) / f"main{ext}"
+        main.write_text("\n".join(lines) + "\n", encoding="utf-8")
         if sandbox:
+            # The container runs as "nobody", which can't read a private temp folder.
+            os.chmod(tmp, 0o755)
+            os.chmod(main, 0o644)
             name = f"spot-the-bug-{uuid.uuid4().hex[:12]}"
             argv = [docker(), "run", "--rm", "--name", name, "--network", "none",
                     "--memory", "256m", "--memory-swap", "256m", "--cpus", "1", "--pids-limit", "64",
