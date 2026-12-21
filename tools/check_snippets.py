@@ -10,55 +10,18 @@ Exits 1 if any snippet has a problem.
 """
 
 import json
-import re
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from pipeline.runner import run  # noqa: E402  (one place decides typo vs real bug)
+
 SCHEMA = ROOT / "schema" / "snippet.schema.json"
 TIMEOUT = 10  # seconds per run; a hang counts as a failure, never a stuck build
-RUNNERS = {  # language -> (command, file extension)
-    # -I ignores the user's Python setup; -X utf8 makes errors UTF-8 on Windows
-    # too, or an accented character would hide which error it was.
-    "python": ([sys.executable, "-I", "-X", "utf8"], ".py"),
-    # .cjs is always CommonJS (require works), whatever package.json is above.
-    "javascript": (["node"], ".cjs"),
-}
 PREFIX = {"python": "py-", "javascript": "js-"}
-
-
-# Errors that mean the code is broken as written (a typo, a name that
-# doesn't exist), not that it gives a wrong answer. Any other error, such as
-# IndexError on an empty list, is a real bug the player can find.
-TYPO = re.compile(r"^(SyntaxError|IndentationError|TabError|NameError|ReferenceError)\b", re.MULTILINE)
-
-
-def run(language, lines):
-    """Runs lines as one program. Returns "pass", "crash" (a typo-like error,
-    see TYPO) or "wrong" (any other failure, including a timeout), and the
-    program's error output."""
-    command, ext = RUNNERS[language]
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / f"snippet{ext}"
-        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        # shortcut: no sandbox, only a time limit; fine for hand-written
-        # snippets, but AI-written code must run in a container with no
-        # network before the pipeline (step 1) uses this.
-        try:
-            # stdin closed: code that reads input gets nothing, instead of waiting for a keyboard.
-            done = subprocess.run(command + [str(path)], cwd=tmp, stdin=subprocess.DEVNULL,
-                                  capture_output=True, text=True, encoding="utf-8",
-                                  errors="replace", timeout=TIMEOUT)
-        except subprocess.TimeoutExpired:
-            return "wrong", f"timed out after {TIMEOUT} s"
-    output = (done.stderr or done.stdout).strip()
-    if done.returncode == 0:
-        return "pass", output
-    return ("crash" if TYPO.search(output) else "wrong"), output
 
 
 def last_line(output):
@@ -87,13 +50,14 @@ def check(path, validator):
         return ["fixed_line is the same as the faulty line"]
 
     problems = []
-    result, output = run(language, code + secret["proof_test"])
+    # Hand-written snippets only, so no sandbox (see pipeline/runner.py).
+    result, output = run(language, code + secret["proof_test"], sandbox=False, timeout=TIMEOUT)
     if result == "pass":
         problems.append("the proof test passes on the code as shown, so it proves no bug")
-    elif result == "crash":
+    elif result == "typo":
         problems.append(f"the code as shown fails with a typo, not a bug: {last_line(output)}")
     fixed = code[: n - 1] + [secret["fixed_line"]] + code[n:]
-    result, output = run(language, fixed + secret["proof_test"])
+    result, output = run(language, fixed + secret["proof_test"], sandbox=False, timeout=TIMEOUT)
     if result != "pass":
         problems.append(f"the proof test still fails with the fix: {last_line(output)}")
     return problems

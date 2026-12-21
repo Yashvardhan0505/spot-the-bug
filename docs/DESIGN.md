@@ -90,12 +90,73 @@ marked line is the one a reader would blame is judged in human review
 Each run has a time limit, so a snippet that hangs is a failure, not a stuck
 build.
 
-shortcut: snippets run directly on the machine, with only a time limit;
-that is fine for hand-written ones, but AI-written code must run in a
-container with no network before the pipeline (step 1) runs any.
+The checker runs the hand-written snippets in `snippets/` directly on the
+machine. Anything an AI model wrote runs only in the sandbox (below).
 
-## Not in step 0
+## The generation pipeline (step 1)
 
-The generation pipeline (step 1), the automatic quality gate (step 2), the
-game (step 4) and the server (step 5) come later. The format above is what
-they all share.
+`python -m pipeline.generate` gives coding problems to AI models, runs the
+hidden tests on each answer in a sandbox, and logs every attempt.
+
+**Problems.** HumanEval (164) and MBPP (974), both with tests, credited in
+[`problems/CREDITS.md`](../problems/CREDITS.md). Every problem is asked in
+Python. It is also asked in JavaScript when its tests are plain input and
+output checks: the pipeline turns each `assert f(args) == expected` into
+`assert.deepStrictEqual(f(args), expected)`, using only values that mean the
+same in both languages (no sets, no integers past 2^53, no -0.0). That covers
+1,082 of the 1,138. A few tasks lean on Python behaviour, such as `round()`
+rounding halves to even, so a JavaScript answer can fail a test that only
+Python's rules pass. Human review (step 3) catches those.
+
+**Models.** Free tiers of Google AI Studio (Gemini and Gemma) and Groq (open
+models such as gpt-oss and ALLaM), called over plain HTTPS. Keys come from
+`.env`, which git ignores, and travel in headers, never in URLs. The free
+limits are per model and small: Groq allows 100 requests a day per model,
+and Gemini's lite models a few hundred. So each model runs in its own thread
+and paces itself; a short "slow down" is waited out, while a limit that asks
+for more than two minutes is treated as the day's limit and drops that model
+until the next run. Thinking models (Gemma) send their reasoning as separate
+"thought" parts, which are ignored: only the final answer is graded.
+
+**Prompts.** A problem's prompt shows its tests, all of them for MBPP (as in
+the MBPP paper). Showing only one let hidden tests expect exact text, such as
+`"Found a match!"`, that no model could guess, which would make an unfair
+puzzle.
+
+**Sandbox.** Every answer runs in a fresh Docker container: no network,
+read-only files, an unprivileged user, no extra privileges, 256 MB of memory,
+64 processes, one CPU, and a 10-second limit. Tests in CI prove each of these
+(no network, can't write, a hang is a timeout) and prove that the problem
+sets' own reference solutions pass our tests, so a failure means a wrong
+answer, not a broken harness.
+
+**Results.** Each attempt ends as one of:
+
+| Result | Means | Candidate? |
+|---|---|---|
+| `pass` | Every hidden test passed | No |
+| `wrong` | A test failed, or a runtime error such as `IndexError` | **Yes** |
+| `timeout` | Still running after 10 seconds | **Yes** (a possible `performance` bug) |
+| `typo` | Broken as written: a syntax error or an unknown name | No, but logged |
+| `no-code` | The reply had no code block | No, but logged |
+
+**The log.** Every attempt, whatever its result, becomes one JSON line in
+`data/runs/`: the problem and its license, the model, the date, the prompt,
+the full reply, the code, the result and the error output. Running again
+with the same log skips what's done, so a run stopped by a daily limit
+continues where it stopped. The log is the evidence for the write-up on what
+AI code gets wrong, and the input to step 2.
+
+## Not built yet
+
+The quality gate (step 2), the game (step 4) and the server (step 5) come
+later. The snippet format above is what they all share.
+
+Run 1 (`data/runs/run-1.jsonl`, 897 attempts, 201 candidates) was made
+before MBPP prompts showed every test, so step 2 must also drop:
+
+- a candidate that fails on a test its prompt didn't show and that expects
+  a text message (about 27 in run 1), and
+- every candidate of a problem that all models failed (10 problems in run
+  1): the test itself is usually odd, e.g. `mbpp-415` wants a pair in one
+  exact order the task never asks for.
