@@ -50,14 +50,15 @@ def check(path, validator):
         return ["fixed_line is the same as the faulty line"]
 
     problems = []
-    # Hand-written snippets only, so no sandbox (see pipeline/runner.py).
-    result, output = run(language, code + secret["proof_test"], sandbox=False, timeout=TIMEOUT)
+    # AI-written code only ever runs in the Docker sandbox; hand-written snippets may run directly.
+    sandbox = secret["source"]["model"] != "hand-written"
+    result, output = run(language, code + secret["proof_test"], sandbox=sandbox, timeout=TIMEOUT)
     if result == "pass":
         problems.append("the proof test passes on the code as shown, so it proves no bug")
     elif result == "typo":
         problems.append(f"the code as shown fails with a typo, not a bug: {last_line(output)}")
     fixed = code[: n - 1] + [secret["fixed_line"]] + code[n:]
-    result, output = run(language, fixed + secret["proof_test"], sandbox=False, timeout=TIMEOUT)
+    result, output = run(language, fixed + secret["proof_test"], sandbox=sandbox, timeout=TIMEOUT)
     if result != "pass":
         problems.append(f"the proof test still fails with the fix: {last_line(output)}")
     return problems
