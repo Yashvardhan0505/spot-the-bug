@@ -3,6 +3,7 @@
   "public": {
     "language": "javascript",
     "task": "Find the maximum volume of a cuboid with a given sum of sides.",
+    "difficulty": "medium",
     "code": [
       "function max_volume(s) {",
       "  const side = s / 3;",

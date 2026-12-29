@@ -1,0 +1,39 @@
+{
+  "id": "js-mbpp-686-qwen3-8-27b",
+  "public": {
+    "language": "javascript",
+    "task": "Find the frequency of each element in the given list and return a formatted string.",
+    "difficulty": "medium",
+    "code": [
+      "function freq_element(arr) {",
+      "    const freq = {};",
+      "    for (const el of arr) {",
+      "        freq[el] = (freq[el] || 0) + 1;",
+      "    }",
+      "    const parts = [];",
+      "    for (const key of Object.keys(freq)) {",
+      "        parts.push(`${key}: ${freq[key]}`);",
+      "    }",
+      "    return `{${parts.join(', ')}}`;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 7,
+    "fixed_line": "    for (const key of [...new Set(arr)]) {",
+    "bug_type": "logic",
+    "explanation": "Iterating over Object.keys(freq) sorts integer keys in JavaScript objects, changing the original insertion order. Using [...new Set(arr)] preserves the original order in which elements first appear in the array.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(freq_element([4, 5, 4, 5, 6, 6, 5, 5, 4]), \"{4: 3, 5: 4, 6: 2}\");",
+      "assert.deepStrictEqual(freq_element([7, 8, 8, 9, 4, 7, 6, 5, 4]), \"{7: 2, 8: 2, 9: 1, 4: 2, 6: 1, 5: 1}\");",
+      "assert.deepStrictEqual(freq_element([1, 4, 3, 1, 4, 5, 2, 6, 2, 7]), \"{1: 2, 4: 2, 3: 1, 5: 1, 2: 2, 6: 1, 7: 1}\");"
+    ],
+    "source": {
+      "problem": "MBPP/686",
+      "license": "Apache-2.0",
+      "model": "groq:qwen/qwen3.8-27b",
+      "date": "2026-12-29"
+    }
+  }
+}

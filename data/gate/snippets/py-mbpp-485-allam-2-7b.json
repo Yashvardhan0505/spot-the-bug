@@ -3,6 +3,7 @@
   "public": {
     "language": "python",
     "task": "Find the largest palindromic number in the given array.",
+    "difficulty": "medium",
     "code": [
       "def largest_palindrome(arr, k):",
       "    # Create a set to store the numbers and reduce the duplicates",

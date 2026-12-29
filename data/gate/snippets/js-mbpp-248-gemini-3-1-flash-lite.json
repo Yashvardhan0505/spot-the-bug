@@ -3,6 +3,7 @@
   "public": {
     "language": "javascript",
     "task": "Calculate the harmonic sum up to n-1 terms.",
+    "difficulty": "medium",
     "code": [
       "function harmonic_sum(n) {",
       "  let sum = 0;",

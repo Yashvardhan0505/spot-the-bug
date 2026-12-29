@@ -56,6 +56,7 @@ The split is in the file itself, so the server can only ever send
 | `id` | Same as the file name, e.g. `py-chunk-list` |
 | `public.language` | `python` or `javascript` |
 | `public.task` | What the code is meant to do, in one sentence |
+| `public.difficulty` | `easy`, `medium` or `hard`, set in review |
 | `public.code` | The code, one string per line (so line numbers are exact and diffs are readable) |
 | `secret.faulty_line` | Line number of the bug, counting from 1 |
 | `secret.fixed_line` | The whole line that replaces it, with indentation |
@@ -64,7 +65,7 @@ The split is in the file itself, so the server can only ever send
 | `secret.proof_test` | Lines of code run after `public.code`; an assertion fails if the code is wrong |
 | `secret.source.problem` | Where the task came from: `hand-written`, or a problem set and its ID (`HumanEval/12`) |
 | `secret.source.license` | The problem's license, e.g. `MIT`, so credits are kept |
-| `secret.source.model` | The AI model that wrote the code, e.g. `gemini-2.5-flash`, or `hand-written` |
+| `secret.source.model` | The AI model that wrote the code, e.g. `gemini-2.5-flash`, or `hand-written`: made for the game, not a model's answer from the pipeline |
 | `secret.source.date` | When the code was written or generated, `YYYY-MM-DD` |
 
 ## What the checker proves
@@ -181,7 +182,70 @@ command again continues where it stopped. Survivors go to
 `data/gate/snippets/` in the snippet format, with a drafted task, bug type
 and explanation. They are drafts: only step 3 moves one into `snippets/`.
 
-## Not built yet
+## Review (step 3)
 
-The game (step 4) and the server (step 5) come later. The snippet format
-above is what they all share.
+Tests can't judge fairness, so every draft gets a decision in
+[`data/review.json`](../data/review.json): approved, with the final task, bug
+type, difficulty and explanation, or rejected with the reason.
+`python tools/apply_review.py` turns the approved ones into `snippets/`, and
+the checker proves them again.
+
+A draft is rejected when:
+
+- the model did what the task said and the test wanted something else
+  (`mbpp-443` wants the smallest number for "largest negative number");
+- the fixed code still has a bug the tests miss;
+- a reader could fairly blame another line, or the fix isn't one they would
+  write there.
+
+The review may reword the task so that it says what the tests check. **The
+decisions so far are an AI-assisted first pass.** The maintainer's own
+review, which can overrule any of them, is still to come.
+
+The problem sets never produce `security` or `performance` bugs, so those
+come from examples made for the game. They are marked `hand-written`, are
+never shown as a model's answer, and are left out of the numbers on how
+models fail.
+
+## The game and its server (steps 4 to 7)
+
+Everything is in `game/`: a React page (`src/`), a Cloudflare Worker with a
+D1 (SQLite) database (`worker/`), and the types both share (`shared/api.ts`).
+One Worker serves both, so there is one thing to deploy. The game never
+calls an AI model.
+
+| Call | Does |
+|---|---|
+| `POST /api/rounds` | Starts a random or daily round of 10 snippets |
+| `POST /api/rounds/<id>/next` | The round and its current question; safe to repeat, so a reload continues |
+| `POST /api/rounds/<id>/answer` | Marks a line and bug type, and only then sends the explanation |
+| `POST /api/rounds/<id>/name` | Puts a finished round on the leaderboard, once |
+| `GET /api/leaderboard`, `GET /api/stats` | The two public tables |
+
+**Answers stay on the server.** Snippets are bundled into the Worker, never
+into the page; a question holds only the `public` fields. Tests check the
+API's replies, the browser's traffic during a full round, and the built files.
+
+**The server keeps the score and the clock.** The browser sends only a line
+and a bug type. A question's clock starts when it is first sent, and a reload
+doesn't restart it. Marking an answer is one transaction whose primary key is
+(round, question), so two answers at the same moment count once.
+
+**Points.** 100 for the line, up to 50 for speed (gone after 60 seconds) and
+50 for the bug type. Without the right line, nothing. There is no time limit,
+so people who read slowly or use a screen reader can still finish.
+
+**The daily round** is picked from the date (UTC), so it is the same for
+everyone, and a database index allows one per player and day.
+
+**What this doesn't stop.** Players have no accounts, only a random id in
+their browser. Someone who clears it can play the daily again, and someone
+who opens this repository can read the answers. That is fine for a game with
+nothing to win. Requests are limited to 120 a minute per address.
+
+**Stats** count only a player's first answer to each snippet, because by the
+second time they have seen the solution.
+
+**Accessibility.** Code lines and bug types are plain radio buttons, so
+arrow keys, touch and screen readers work without custom code. An automatic
+checker (axe) runs on every screen, and on the playing screens in dark mode.

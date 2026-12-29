@@ -3,6 +3,7 @@
   "public": {
     "language": "javascript",
     "task": "Return the median of a list of numbers: the middle value, or the mean of the two middle values.",
+    "difficulty": "medium",
     "code": [
       "function median(values) {",
       "  // Sort a copy so the caller's array is left alone.",

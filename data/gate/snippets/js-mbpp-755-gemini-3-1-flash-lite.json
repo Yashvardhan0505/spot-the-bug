@@ -3,6 +3,7 @@
   "public": {
     "language": "javascript",
     "task": "Write a function to find the second smallest number in a list.",
+    "difficulty": "medium",
     "code": [
       "function second_smallest(arr) {",
       "  let smallest = Infinity;",

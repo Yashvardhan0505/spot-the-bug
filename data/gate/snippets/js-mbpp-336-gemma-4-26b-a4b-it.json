@@ -3,6 +3,7 @@
   "public": {
     "language": "javascript",
     "task": "Check if a given month name contains 28 days.",
+    "difficulty": "medium",
     "code": [
       "function check_monthnum(month_name) {",
       "  const months = [",

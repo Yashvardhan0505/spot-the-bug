@@ -1,0 +1,51 @@
+{
+  "id": "py-humaneval-158-allam-2-7b",
+  "public": {
+    "language": "python",
+    "task": "Return the word with the maximum number of unique characters, with lexicographical tie-breaking.",
+    "difficulty": "medium",
+    "code": [
+      "def find_max(words):",
+      "    unique_chars = {}",
+      "    max_word = ''",
+      "    for word in words:",
+      "        for char in word:",
+      "            unique_chars[char] = unique_chars.get(char, 0) + 1",
+      "        if len(set(unique_chars.values())) > len(set(max_word)):",
+      "            max_word = word",
+      "            unique_chars = {}  # reset unique_chars for new word",
+      "    return max_word"
+    ]
+  },
+  "secret": {
+    "faulty_line": 7,
+    "fixed_line": "        if len(set(word)) > len(set(max_word)) or (len(set(word)) == len(set(max_word)) and word < max_word):",
+    "bug_type": "logic",
+    "explanation": "The original code incorrectly tracked character counts globally across all words instead of evaluating each word individually, and it failed to implement the required lexicographical tie-breaker for words with the same number of unique characters.",
+    "proof_test": [
+      "def check(candidate):",
+      "",
+      "    # Check some simple cases",
+      "    assert (candidate([\"name\", \"of\", \"string\"]) == \"string\"), \"t1\"",
+      "    assert (candidate([\"name\", \"enam\", \"game\"]) == \"enam\"), 't2'",
+      "    assert (candidate([\"aaaaaaa\", \"bb\", \"cc\"]) == \"aaaaaaa\"), 't3'",
+      "    assert (candidate([\"abc\", \"cba\"]) == \"abc\"), 't4'",
+      "    assert (candidate([\"play\", \"this\", \"game\", \"of\",\"footbott\"]) == \"footbott\"), 't5'",
+      "    assert (candidate([\"we\", \"are\", \"gonna\", \"rock\"]) == \"gonna\"), 't6'",
+      "    assert (candidate([\"we\", \"are\", \"a\", \"mad\", \"nation\"]) == \"nation\"), 't7'",
+      "    assert (candidate([\"this\", \"is\", \"a\", \"prrk\"]) == \"this\"), 't8'",
+      "",
+      "    # Check some edge cases that are easy to work out by hand.",
+      "    assert (candidate([\"b\"]) == \"b\"), 't9'",
+      "    assert (candidate([\"play\", \"play\", \"play\"]) == \"play\"), 't10'",
+      "",
+      "check(find_max)"
+    ],
+    "source": {
+      "problem": "HumanEval/158",
+      "license": "MIT",
+      "model": "groq:allam-2-7b",
+      "date": "2026-12-29"
+    }
+  }
+}

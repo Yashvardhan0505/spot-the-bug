@@ -199,3 +199,63 @@
 {"model": "groq:allam-2-7b", "problem": "mbpp-720", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
 {"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-383", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
 {"model": "groq:allam-2-7b", "problem": "mbpp-611", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-611-allam-2-7b", "line": 4, "fixed_line": "    const max_so_far = arr[i][n];"}
+{"model": "groq:allam-2-7b", "problem": "humaneval-140", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-393", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:qwen/qwen3.8-27b", "problem": "mbpp-393", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-657", "language": "python", "verdict": "kept", "date": "2026-12-29", "snippet": "py-mbpp-657-allam-2-7b", "line": 6, "fixed_line": "    return int(str(factorial)[0])"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-106", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-971", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-838", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:qwen/qwen3.8-27b", "problem": "mbpp-838", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-78", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-968", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-440", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:qwen/qwen3.8-27b", "problem": "mbpp-440", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-757", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-24", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-823", "language": "python", "verdict": "kept", "date": "2026-12-29", "snippet": "py-mbpp-823-allam-2-7b", "line": 5, "fixed_line": "    return 'string starts with the given substring' if match and match.start() == 0 else 'string doesnt start with the given substring'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-968", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-784", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-597", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too long for a round (74 lines)"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-610", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "two right answers: line 5 `arr.splice(k - 1, 1);` or line 6 `return arr.filter((_, idx) => idx !== k - 1);`"}
+{"model": "groq:qwen/qwen3.8-27b", "problem": "mbpp-610", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-863", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-446", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "humaneval-137", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "humaneval-46", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:qwen/qwen3.8-27b", "problem": "mbpp-746", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:qwen/qwen3.8-27b", "problem": "mbpp-351", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-351-qwen3-8-27b", "line": 5, "fixed_line": "        if (arr.filter(x => x === arr[i]).length === k) {"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-351", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:openai/gpt-oss-20b", "problem": "mbpp-351", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:qwen/qwen3.8-27b", "problem": "mbpp-264", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-264", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-438", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-211", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-211", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-55", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-100", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "two right answers: line 2 `let n = num - 1;` or line 1 `function next_smallest_palindrome(num) { if(num===99)return 101;`"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-612", "language": "python", "verdict": "kept", "date": "2026-12-29", "snippet": "py-mbpp-612-allam-2-7b", "line": 2, "fixed_line": "    return [[sublist[i] for sublist in lst] for i in range(len(lst[0]))]"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-100", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-730", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-538", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:openai/gpt-oss-20b", "problem": "mbpp-538", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-538", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "humaneval-136", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-182", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-656", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-686", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-937", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-686", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-440", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "two right answers: line 4 `return [0, match[1].length, match[1]];` or line 2 `const match = sentence.match(/^([a-zA-Z]+)(?=!!)/);`"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-496", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "humaneval-158", "language": "python", "verdict": "kept", "date": "2026-12-29", "snippet": "py-humaneval-158-allam-2-7b", "line": 7, "fixed_line": "        if len(set(word)) > len(set(max_word)) or (len(set(word)) == len(set(max_word)) and word < max_word):"}
+{"model": "groq:qwen/qwen3.8-27b", "problem": "mbpp-55", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:qwen/qwen3.8-27b", "problem": "mbpp-538", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-457", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "two right answers: line 3 `min_list = arr[0]` or line 2 `min_length = len(arr[1])`"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-275", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:qwen/qwen3.8-27b", "problem": "mbpp-182", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-182-qwen3-8-27b", "line": 6, "fixed_line": "    return [uppercase, lowercase, numeric, special];"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-268", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "two right answers: line 4 `result = 6 * n * (n - 1) + 1;` or line 6 `return 6 * n * (n - 1) + 1;`"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-444", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:qwen/qwen3.8-27b", "problem": "mbpp-686", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-686-qwen3-8-27b", "line": 7, "fixed_line": "    for (const key of [...new Set(arr)]) {"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-275", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too long for a round (33 lines)"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-153", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}

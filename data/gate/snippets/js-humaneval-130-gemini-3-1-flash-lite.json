@@ -3,6 +3,7 @@
   "public": {
     "language": "javascript",
     "task": "Generate the first n + 1 numbers of a modified Tribonacci sequence.",
+    "difficulty": "medium",
     "code": [
       "function tri(n) {",
       "    if (n === 0) return [1];",

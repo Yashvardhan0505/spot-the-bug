@@ -3,6 +3,7 @@
   "public": {
     "language": "python",
     "task": "Find the ratio of negative numbers in an array of integers.",
+    "difficulty": "medium",
     "code": [
       "def negative_count(arr):",
       "    count_negatives = 0",

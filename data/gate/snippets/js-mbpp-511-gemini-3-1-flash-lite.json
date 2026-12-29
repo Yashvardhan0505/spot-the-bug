@@ -3,6 +3,7 @@
   "public": {
     "language": "javascript",
     "task": "Find the minimum sum of prime-like factors that multiply to give the given number.",
+    "difficulty": "medium",
     "code": [
       "function find_Min_Sum(n) {",
       "  let minSum = n;",

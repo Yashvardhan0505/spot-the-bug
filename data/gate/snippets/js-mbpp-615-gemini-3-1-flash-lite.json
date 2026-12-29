@@ -3,6 +3,7 @@
   "public": {
     "language": "javascript",
     "task": "Write a function to find average value of the numbers in a given tuple of tuples.",
+    "difficulty": "medium",
     "code": [
       "function average_tuple(data) {",
       "  return data.map(subArray => {",

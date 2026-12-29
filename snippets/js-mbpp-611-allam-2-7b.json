@@ -1,0 +1,36 @@
+{
+  "id": "js-mbpp-611-allam-2-7b",
+  "public": {
+    "language": "javascript",
+    "task": "Return the largest value in column n of a table given as a list of rows. Columns are counted from 0.",
+    "difficulty": "easy",
+    "code": [
+      "function max_of_nth(arr, n) {",
+      "  const result = [];",
+      "  for (let i = 0; i < arr.length; i++) {",
+      "    const max_so_far = Math.max(...arr[i].slice(0, n));",
+      "    result.push(max_so_far);",
+      "  }",
+      "  return Math.max.apply(null, result);",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 4,
+    "fixed_line": "    const max_so_far = arr[i][n];",
+    "bug_type": "logic",
+    "explanation": "slice(0, n) takes the columns before n and leaves column n itself out, so the function finds the largest value in the wrong columns. Each row should contribute exactly one value: arr[i][n].",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(max_of_nth([[5, 6, 7], [1, 3, 5], [8, 9, 19]], 2), 19);",
+      "assert.deepStrictEqual(max_of_nth([[6, 7, 8], [2, 4, 6], [9, 10, 20]], 1), 10);",
+      "assert.deepStrictEqual(max_of_nth([[7, 8, 9], [3, 5, 7], [10, 11, 21]], 1), 11);"
+    ],
+    "source": {
+      "problem": "MBPP/611",
+      "license": "Apache-2.0",
+      "model": "groq:allam-2-7b",
+      "date": "2026-12-21"
+    }
+  }
+}

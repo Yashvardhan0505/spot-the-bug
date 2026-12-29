@@ -1,0 +1,38 @@
+{
+  "id": "js-mbpp-351-qwen3-8-27b",
+  "public": {
+    "language": "javascript",
+    "task": "Return the first item of a list that occurs exactly k times in it, or -1 if there is none. n is the length of the list.",
+    "difficulty": "medium",
+    "code": [
+      "function first_Element(arr, n, k) {",
+      "    const count = {};",
+      "    for (let i = 0; i < n; i++) {",
+      "        count[arr[i]] = (count[arr[i]] || 0) + 1;",
+      "        if (count[arr[i]] === k) {",
+      "            return arr[i];",
+      "        }",
+      "    }",
+      "    return -1;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 5,
+    "fixed_line": "        if (arr.filter(x => x === arr[i]).length === k) {",
+    "bug_type": "logic",
+    "explanation": "The count is checked while it is still growing, so an item is returned as soon as it has been seen k times, even if more follow. In [2, 3, 4, 3, 5, 7, 1, 2, 3, 5] with k = 2, it returns 3, which occurs three times, instead of 2. The check needs the item's full count.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(first_Element([0, 1, 2, 3, 4, 5], 6, 1), 0);",
+      "assert.deepStrictEqual(first_Element([1, 2, 1, 3, 4], 5, 2), 1);",
+      "assert.deepStrictEqual(first_Element([2, 3, 4, 3, 5, 7, 1, 2, 3, 5], 10, 2), 2);"
+    ],
+    "source": {
+      "problem": "MBPP/351",
+      "license": "Apache-2.0",
+      "model": "groq:qwen/qwen3.8-27b",
+      "date": "2026-12-29"
+    }
+  }
+}

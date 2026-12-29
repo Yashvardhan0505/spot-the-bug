@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "spot-the-bug",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "run_worker_first": ["/api/*"] },
+  "observability": { "enabled": true },
+  // Replace database_id with the one `npx wrangler d1 create spot-the-bug` prints; local runs ignore it.
+  "d1_databases": [{ "binding": "DB", "database_name": "spot-the-bug", "database_id": "00000000-0000-0000-0000-000000000000" }],
+  // Per visitor address. A round needs about 20 requests.
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "py-mbpp-823-allam-2-7b",
+  "public": {
+    "language": "python",
+    "task": "Check if a string starts with a given substring using regex.",
+    "difficulty": "medium",
+    "code": [
+      "import re",
+      "",
+      "def check_substring(string, substring):",
+      "    match = re.search(substring, string, re.IGNORECASE)",
+      "    return match is not None"
+    ]
+  },
+  "secret": {
+    "faulty_line": 5,
+    "fixed_line": "    return 'string starts with the given substring' if match and match.start() == 0 else 'string doesnt start with the given substring'",
+    "bug_type": "logic",
+    "explanation": "The original code uses `re.search`, which finds the substring anywhere in the string. By checking if the match starts at index 0, we ensure the string actually starts with the substring and return the required descriptive string messages.",
+    "proof_test": [
+      "assert check_substring(\"dreams for dreams makes life fun\", \"makes\") == 'string doesnt start with the given substring'",
+      "assert check_substring(\"Hi there how are you Hi alex\", \"Hi\") == 'string starts with the given substring'",
+      "assert check_substring(\"Its been a long day\", \"been\") == 'string doesnt start with the given substring'"
+    ],
+    "source": {
+      "problem": "MBPP/823",
+      "license": "Apache-2.0",
+      "model": "groq:allam-2-7b",
+      "date": "2026-12-29"
+    }
+  }
+}

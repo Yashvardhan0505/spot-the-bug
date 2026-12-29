@@ -1,0 +1,35 @@
+{
+  "id": "js-safe-redirect",
+  "public": {
+    "language": "javascript",
+    "task": "After login, send the user to the given URL only if it is on https://example.com; otherwise send them to the home page.",
+    "difficulty": "medium",
+    "code": [
+      "function redirectTarget(url) {",
+      "  const home = \"https://example.com\";",
+      "  if (url === home || url.startsWith(home)) {",
+      "    return url;",
+      "  }",
+      "  return home;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 3,
+    "fixed_line": "  if (url === home || url.startsWith(home + \"/\")) {",
+    "bug_type": "security",
+    "explanation": "'https://example.com.evil.test' also starts with 'https://example.com', so an attacker can send users to a site of their own. The check has to include the slash that ends the host name.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.strictEqual(redirectTarget(\"https://example.com/cart\"), \"https://example.com/cart\");",
+      "assert.strictEqual(redirectTarget(\"https://example.com\"), \"https://example.com\");",
+      "assert.strictEqual(redirectTarget(\"https://example.com.evil.test/login\"), \"https://example.com\");"
+    ],
+    "source": {
+      "problem": "hand-written",
+      "license": "original",
+      "model": "hand-written",
+      "date": "2026-12-29"
+    }
+  }
+}

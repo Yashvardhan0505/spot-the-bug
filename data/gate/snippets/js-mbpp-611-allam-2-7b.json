@@ -3,6 +3,7 @@
   "public": {
     "language": "javascript",
     "task": "Find the maximum of the nth column from the given tuple list.",
+    "difficulty": "medium",
     "code": [
       "function max_of_nth(arr, n) {",
       "  const result = [];",

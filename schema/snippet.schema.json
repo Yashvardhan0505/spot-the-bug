@@ -15,10 +15,11 @@
     "public": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["language", "task", "code"],
+      "required": ["language", "task", "difficulty", "code"],
       "properties": {
         "language": { "enum": ["python", "javascript"] },
         "task": { "type": "string", "minLength": 10, "maxLength": 200 },
+        "difficulty": { "enum": ["easy", "medium", "hard"] },
         "code": {
           "type": "array",
           "description": "One string per line, without newlines. Short enough to read in a game round.",

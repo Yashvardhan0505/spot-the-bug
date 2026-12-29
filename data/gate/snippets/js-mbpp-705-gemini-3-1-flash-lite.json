@@ -3,6 +3,7 @@
   "public": {
     "language": "javascript",
     "task": "Write a function to sort a list of lists by length and value.",
+    "difficulty": "medium",
     "code": [
       "function sort_sublists(arr) {",
       "  return arr.sort((a, b) => {",

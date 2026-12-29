@@ -3,6 +3,7 @@
   "public": {
     "language": "python",
     "task": "Split a list into consecutive chunks of a given size; the last chunk may be shorter.",
+    "difficulty": "easy",
     "code": [
       "def chunk(items, size):",
       "    \"\"\"Split items into lists of at most `size` items, keeping their order.\"\"\"",
