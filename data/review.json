@@ -149,5 +149,45 @@
     "bug_type": "logic",
     "task": "Return the n-th Lucas number. The sequence starts 2, 1, 3, 4, 7: like Fibonacci, each number is the sum of the two before it.",
     "explanation": "The first Lucas number, for n = 0, is 2, not 1. With 1 and 1 as the start, the function returns the Fibonacci numbers instead: find_lucas(3) gives 3, not 4."
+  },
+  "js-mbpp-177-llama3-1-8b": {
+    "reject": "The code does what the task says; the test just expects a different valid pair."
+  },
+  "js-mbpp-550-llama3-1-8b": {
+    "reject": "The fix passes the tests by luck: for the rotated list 4, 5, 1, 2, 3 it returns 3, not 5."
+  },
+  "js-mbpp-608-llama3-1-8b": {
+    "reject": "The fix passes the tests by luck: the next Bell number comes out as 51, not 52."
+  },
+  "js-mbpp-734-llama3-1-8b": {
+    "difficulty": "medium",
+    "bug_type": "off-by-one",
+    "task": "Multiply the numbers in each contiguous subarray of arr (n is its length), and return the sum of all those products.",
+    "fixed_line": "            if (j - i + 1 <= n - i) {",
+    "explanation": "n - i is the length of the longest subarray that starts at i, and that one counts too. With < it is always skipped, so [1, 2] gives 1 instead of 1 + 2 + 2 = 5. It should be <=."
+  },
+  "py-mbpp-101-llama3-1-8b": {
+    "difficulty": "easy",
+    "bug_type": "logic",
+    "task": "Return the k-th element of arr in its given order, counting from 1. n is the length of arr.",
+    "explanation": "Sorting changes the order, so the function returns the k-th smallest element instead of the k-th one in the list. For [12, 3, 5, 7, 19] and k = 2 it gives 5, not 3. The line should not be there."
+  },
+  "py-mbpp-303-llama3-1-8b": {
+    "reject": "The fix is nonsense that passes the three tests by luck."
+  },
+  "py-mbpp-443-llama3-1-8b": {
+    "reject": "The code gives the usual meaning of largest negative number; the test expects the smallest."
+  },
+  "py-mbpp-550-gemini-3-1-flash-lite": {
+    "difficulty": "hard",
+    "bug_type": "edge-case",
+    "task": "A sorted list of different numbers was rotated: some items moved from the front to the back. Return the largest number between positions low and high.",
+    "explanation": "When two items are left, mid equals low, so arr[mid] > arr[low] compares an item with itself and is false. The search then goes left, into an empty range, and misses the larger item on the right. It should be >=."
+  },
+  "py-mbpp-550-llama3-1-8b": {
+    "reject": "The fix passes the tests by luck: for the rotated list 4, 5, 1, 2, 3 it returns 3, not 5."
+  },
+  "py-mbpp-914-llama3-1-8b": {
+    "reject": "The fix is still wrong: it says yes to any text with an even length."
   }
 }

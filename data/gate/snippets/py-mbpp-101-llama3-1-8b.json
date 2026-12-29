@@ -1,0 +1,30 @@
+{
+  "id": "py-mbpp-101-llama3-1-8b",
+  "public": {
+    "language": "python",
+    "task": "Write a function to find the kth element in the given array.",
+    "difficulty": "medium",
+    "code": [
+      "def kth_element(arr, n, k):",
+      "    arr.sort()",
+      "    return arr[k-1]"
+    ]
+  },
+  "secret": {
+    "faulty_line": 2,
+    "fixed_line": "    pass",
+    "bug_type": "logic",
+    "explanation": "To be written in review.",
+    "proof_test": [
+      "assert kth_element([12,3,5,7,19], 5, 2) == 3",
+      "assert kth_element([17,24,8,23], 4, 3) == 8",
+      "assert kth_element([16,21,25,36,4], 5, 4) == 36"
+    ],
+    "source": {
+      "problem": "MBPP/101",
+      "license": "Apache-2.0",
+      "model": "ollama:llama3.1:8b",
+      "date": "2026-12-29"
+    }
+  }
+}

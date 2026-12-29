@@ -1,0 +1,52 @@
+{
+  "id": "js-mbpp-177-llama3-1-8b",
+  "public": {
+    "language": "javascript",
+    "task": "Write a function to find two distinct numbers such that their lcm lies within the given range.",
+    "difficulty": "medium",
+    "code": [
+      "function gcd(a, b) {",
+      "    if (!b) {",
+      "        return a;",
+      "    }",
+      "    return gcd(b, a % b);",
+      "}",
+      "",
+      "function lcm(a, b) {",
+      "    return Math.floor(a * b / gcd(a, b));",
+      "}",
+      "",
+      "function answer(low, high) {",
+      "    let ans = [];",
+      "    for (let i = low; i <= high; i++) {",
+      "        for (let j = i + 1; j <= high; j++) {",
+      "            if (low <= lcm(i, j) && lcm(i, j) <= high) {",
+      "                ans.push(i);",
+      "                ans.push(j);",
+      "                return ans;",
+      "            }",
+      "        }",
+      "    }",
+      "    return ans;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 16,
+    "fixed_line": "            if (low <= lcm(i, j) && lcm(i, j) < high) {",
+    "bug_type": "logic",
+    "explanation": "To be written in review.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(answer(3, 8), [3, 6]);",
+      "assert.deepStrictEqual(answer(2, 6), [2, 4]);",
+      "assert.deepStrictEqual(answer(1, 3), [1, 2]);"
+    ],
+    "source": {
+      "problem": "MBPP/177",
+      "license": "Apache-2.0",
+      "model": "ollama:llama3.1:8b",
+      "date": "2026-12-29"
+    }
+  }
+}

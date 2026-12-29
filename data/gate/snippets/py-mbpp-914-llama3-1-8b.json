@@ -1,0 +1,31 @@
+{
+  "id": "py-mbpp-914-llama3-1-8b",
+  "public": {
+    "language": "python",
+    "task": "Write a python function to check whether the given string is made up of two alternating characters or not.",
+    "difficulty": "medium",
+    "code": [
+      "def is_Two_Alter(s):",
+      "    if len(set(s)) == 1:",
+      "        return False",
+      "    return len(s) % 2 == 0 and s[::2] == s[1::2]"
+    ]
+  },
+  "secret": {
+    "faulty_line": 4,
+    "fixed_line": "    return len(s) % 2 == 0 or s[::2] == s[1::2]",
+    "bug_type": "logic",
+    "explanation": "To be written in review.",
+    "proof_test": [
+      "assert is_Two_Alter(\"abab\") == True",
+      "assert is_Two_Alter(\"aaaa\") == False",
+      "assert is_Two_Alter(\"xyz\") == False"
+    ],
+    "source": {
+      "problem": "MBPP/914",
+      "license": "Apache-2.0",
+      "model": "ollama:llama3.1:8b",
+      "date": "2026-12-29"
+    }
+  }
+}

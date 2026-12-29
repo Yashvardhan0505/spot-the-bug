@@ -1,0 +1,41 @@
+{
+  "id": "js-mbpp-734-llama3-1-8b",
+  "public": {
+    "language": "javascript",
+    "task": "Multiply the numbers in each contiguous subarray of arr (n is its length), and return the sum of all those products.",
+    "difficulty": "medium",
+    "code": [
+      "function sum_Of_Subarray_Prod(arr, n) {",
+      "    let sum = 0;",
+      "    for (let i = 0; i < n; i++) {",
+      "        let prod = 1;",
+      "        for (let j = i; j < n; j++) {",
+      "            prod *= arr[j];",
+      "            if (j - i + 1 < n - i) {",
+      "                sum += prod;",
+      "            }",
+      "        }",
+      "    }",
+      "    return sum;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 7,
+    "fixed_line": "            if (j - i + 1 <= n - i) {",
+    "bug_type": "off-by-one",
+    "explanation": "n - i is the length of the longest subarray that starts at i, and that one counts too. With < it is always skipped, so [1, 2] gives 1 instead of 1 + 2 + 2 = 5. It should be <=.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(sum_Of_Subarray_Prod([1, 2, 3], 3), 20);",
+      "assert.deepStrictEqual(sum_Of_Subarray_Prod([1, 2], 2), 5);",
+      "assert.deepStrictEqual(sum_Of_Subarray_Prod([1, 2, 3, 4], 4), 84);"
+    ],
+    "source": {
+      "problem": "MBPP/734",
+      "license": "Apache-2.0",
+      "model": "ollama:llama3.1:8b",
+      "date": "2026-12-29"
+    }
+  }
+}

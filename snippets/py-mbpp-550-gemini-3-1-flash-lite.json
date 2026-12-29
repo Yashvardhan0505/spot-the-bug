@@ -1,0 +1,43 @@
+{
+  "id": "py-mbpp-550-gemini-3-1-flash-lite",
+  "public": {
+    "language": "python",
+    "task": "A sorted list of different numbers was rotated: some items moved from the front to the back. Return the largest number between positions low and high.",
+    "difficulty": "hard",
+    "code": [
+      "def find_Max(arr, low, high):",
+      "    if low == high:",
+      "        return arr[low]",
+      "",
+      "    mid = (low + high) // 2",
+      "",
+      "    if mid < high and arr[mid] > arr[mid + 1]:",
+      "        return arr[mid]",
+      "",
+      "    if mid > low and arr[mid] < arr[mid - 1]:",
+      "        return arr[mid - 1]",
+      "",
+      "    if arr[mid] > arr[low]:",
+      "        return find_Max(arr, mid + 1, high)",
+      "    else:",
+      "        return find_Max(arr, low, mid - 1)"
+    ]
+  },
+  "secret": {
+    "faulty_line": 13,
+    "fixed_line": "    if arr[mid] >= arr[low]:",
+    "bug_type": "edge-case",
+    "explanation": "When two items are left, mid equals low, so arr[mid] > arr[low] compares an item with itself and is false. The search then goes left, into an empty range, and misses the larger item on the right. It should be >=.",
+    "proof_test": [
+      "assert find_Max([2,3,5,6,9],0,4) == 9",
+      "assert find_Max([3,4,5,2,1],0,4) == 5",
+      "assert find_Max([1,2,3],0,2) == 3"
+    ],
+    "source": {
+      "problem": "MBPP/550",
+      "license": "Apache-2.0",
+      "model": "gemini:gemini-3.1-flash-lite",
+      "date": "2026-12-29"
+    }
+  }
+}

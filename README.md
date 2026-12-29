@@ -14,7 +14,7 @@ push.
 
 ![A finished question: the faulty line in red, the fix in green, and the explanation](docs/screenshot.png)
 
-**Status:** the game is online, with 22 snippets so far. The snippets have had an AI-assisted first
+**Status:** the game is online, with 28 snippets so far. The snippets have had an AI-assisted first
 review; the maintainer's own review is still to come.
 
 ## The idea
@@ -107,7 +107,7 @@ How it works is in [docs/DESIGN.md](docs/DESIGN.md#the-generation-pipeline-step-
 - [x] Design: bug types, snippet format, 3 example snippets, CI
 - [x] Generation pipeline: AI models solve problems, hidden tests find the wrong answers
 - [x] Quality gate: keep only bugs a one-line fix repairs
-- [ ] Review: 50 approved snippets across bug types, languages and difficulty (22 so far)
+- [ ] Review: 50 approved snippets across bug types, languages and difficulty (28 so far)
 - [x] Game: React + TypeScript, click the line, pick the bug type, timer and score
 - [x] Server and leaderboard, with answers never sent to the browser early
 - [x] Polish: keyboard, phone, accessibility, daily round, stats page

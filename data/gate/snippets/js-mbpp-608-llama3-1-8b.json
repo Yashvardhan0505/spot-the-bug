@@ -1,0 +1,43 @@
+{
+  "id": "js-mbpp-608-llama3-1-8b",
+  "public": {
+    "language": "javascript",
+    "task": "Write a function to find nth bell number.",
+    "difficulty": "medium",
+    "code": [
+      "function bell_Number(n) {",
+      "    let B = [1];",
+      "    for (let i = 1; i < n; i++) {",
+      "        let s = 0;",
+      "        for (let j = i - 1; j >= 0; j--) {",
+      "            s = s + B[j] * B[i - j - 1];",
+      "        }",
+      "        B.push(s);",
+      "    }",
+      "    return B[n - 1];",
+      "}",
+      "",
+      "console.log(bell_Number(2)); // Output: 2",
+      "console.log(bell_Number(3)); // Output: 5",
+      "console.log(bell_Number(4)); // Output: 15"
+    ]
+  },
+  "secret": {
+    "faulty_line": 4,
+    "fixed_line": "        let s = 1;",
+    "bug_type": "logic",
+    "explanation": "To be written in review.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(bell_Number(2), 2);",
+      "assert.deepStrictEqual(bell_Number(3), 5);",
+      "assert.deepStrictEqual(bell_Number(4), 15);"
+    ],
+    "source": {
+      "problem": "MBPP/608",
+      "license": "Apache-2.0",
+      "model": "ollama:llama3.1:8b",
+      "date": "2026-12-29"
+    }
+  }
+}
