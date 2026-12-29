@@ -1,0 +1,32 @@
+{
+  "id": "py-mbpp-530-allam-2-7b",
+  "public": {
+    "language": "python",
+    "task": "Find the ratio of negative numbers in an array of integers.",
+    "code": [
+      "def negative_count(arr):",
+      "    count_negatives = 0",
+      "    for num in arr:",
+      "        if num < 0:",
+      "            count_negatives += 1",
+      "    return count_negatives / len(arr)"
+    ]
+  },
+  "secret": {
+    "faulty_line": 6,
+    "fixed_line": "    return round(count_negatives / len(arr), 2)",
+    "bug_type": "edge-case",
+    "explanation": "The division returns a floating-point number with many decimal places due to precision issues. For inputs like negative_count([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8]), it evaluates to 0.3076923076923077 instead of the expected rounded 0.31. Adding round(..., 2) fixes the floating-point precision mismatch for ratios.",
+    "proof_test": [
+      "assert negative_count([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8])==0.31",
+      "assert negative_count([2, 1, 2, -1, -5, 6, 4, -3, -2, 3, 4, 6, 8])==0.31",
+      "assert negative_count([2, 4, -6, -9, 11, -12, 14, -5, 17])==0.44"
+    ],
+    "source": {
+      "problem": "MBPP/530",
+      "license": "Apache-2.0",
+      "model": "groq:allam-2-7b",
+      "date": "2026-12-20"
+    }
+  }
+}

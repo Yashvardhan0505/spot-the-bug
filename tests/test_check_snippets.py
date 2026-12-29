@@ -43,6 +43,14 @@ class CheckTest(unittest.TestCase):
     def test_good_snippet_passes(self):
         self.assertEqual(self.problems(lambda s: None), [])
 
+    def test_ai_written_code_only_runs_in_the_sandbox(self):
+        def ai_written(s):
+            s["secret"]["source"]["model"] = "groq:allam-2-7b"
+        with mock.patch.object(check_snippets, "run", return_value=("pass", "")) as run:
+            self.problems(ai_written)
+        self.assertTrue(run.call_args_list)
+        self.assertTrue(all(c.kwargs["sandbox"] for c in run.call_args_list))
+
     def test_test_that_passes_on_the_bug_proves_nothing(self):
         def weak_test(s):
             s["secret"]["proof_test"] = ['assert tail("a\\nb\\nc", 2) == ["b", "c"]']

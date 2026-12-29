@@ -1,0 +1,34 @@
+{
+  "id": "js-mbpp-248-gemini-3-1-flash-lite",
+  "public": {
+    "language": "javascript",
+    "task": "Calculate the harmonic sum up to n-1 terms.",
+    "code": [
+      "function harmonic_sum(n) {",
+      "  let sum = 0;",
+      "  for (let i = 1; i < n; i++) {",
+      "    sum += 1 / i;",
+      "  }",
+      "  return sum;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 3,
+    "fixed_line": "  for (let i = 1; i <= n; i++) {",
+    "bug_type": "off-by-one",
+    "explanation": "The loop condition 'i < n' stops at 'n - 1', which actually computes the harmonic sum of 'n - 2' instead of 'n - 1'. Changing the condition to 'i <= n' correctly sums up to 'n - 1' terms.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(harmonic_sum(7), 2.5928571428571425);",
+      "assert.deepStrictEqual(harmonic_sum(4), 2.083333333333333);",
+      "assert.deepStrictEqual(harmonic_sum(19), 3.547739657143682);"
+    ],
+    "source": {
+      "problem": "MBPP/248",
+      "license": "Apache-2.0",
+      "model": "gemini:gemini-3.1-flash-lite",
+      "date": "2026-12-20"
+    }
+  }
+}

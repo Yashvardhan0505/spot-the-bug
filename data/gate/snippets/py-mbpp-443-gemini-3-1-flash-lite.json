@@ -1,0 +1,29 @@
+{
+  "id": "py-mbpp-443-gemini-3-1-flash-lite",
+  "public": {
+    "language": "python",
+    "task": "Find the largest negative number from the given list.",
+    "code": [
+      "def largest_neg(nums):",
+      "    negatives = [n for n in nums if n < 0]",
+      "    return max(negatives) if negatives else None"
+    ]
+  },
+  "secret": {
+    "faulty_line": 3,
+    "fixed_line": "    return min(negatives) if negatives else None",
+    "bug_type": "wrong-api",
+    "explanation": "The code uses max() to find the largest negative number, but negative numbers are closer to zero when they are larger in value. For example, in [-4, -6], -4 is larger than -6, so min() must be used to find the number closest to zero (the largest negative).",
+    "proof_test": [
+      "assert largest_neg([1,2,3,-4,-6]) == -6",
+      "assert largest_neg([1,2,3,-8,-9]) == -9",
+      "assert largest_neg([1,2,3,4,-1]) == -1"
+    ],
+    "source": {
+      "problem": "MBPP/443",
+      "license": "Apache-2.0",
+      "model": "gemini:gemini-3.1-flash-lite",
+      "date": "2026-12-20"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "py-mbpp-485-allam-2-7b",
+  "public": {
+    "language": "python",
+    "task": "Find the largest palindromic number in the given array.",
+    "code": [
+      "def largest_palindrome(arr, k):",
+      "    # Create a set to store the numbers and reduce the duplicates",
+      "    num_set = set(arr)",
+      "",
+      "    # Iterate through the set and check if each number is a palindrome",
+      "    largest_palindrome = None",
+      "    for num in num_set:",
+      "        if is_palindrome(num, k):",
+      "            if largest_palindrome is None or is_greater(num, largest_palindrome, k):",
+      "                largest_palindrome = num",
+      "",
+      "    return largest_palindrome",
+      "",
+      "",
+      "def is_palindrome(num, k):",
+      "    # Convert the number to string and reverse it",
+      "    rev_str = str(num)[::-1]",
+      "",
+      "    # Check if the reversed string is equal to the original number",
+      "    return rev_str == str(num)[:k]",
+      "",
+      "",
+      "def is_greater(num1, num2, k):",
+      "    # Compare the first k digits of the numbers",
+      "    return str(num1)[:k] > str(num2)[:k]"
+    ]
+  },
+  "secret": {
+    "faulty_line": 20,
+    "fixed_line": "    return rev_str == str(num)",
+    "bug_type": "logic",
+    "explanation": "Line 20 incorrectly slices the original number string up to k when checking for a palindrome. For inputs like 54545 with k=4, it compares the reversed string with only the first 4 characters ('5454'), causing valid palindromes to fail.",
+    "proof_test": [
+      "assert largest_palindrome([1, 232, 54545, 999991], 4) == 54545",
+      "assert largest_palindrome([1, 2, 3, 4, 5, 50], 6) == 5",
+      "assert largest_palindrome([1, 3, 7, 9, 45], 5)  == 9"
+    ],
+    "source": {
+      "problem": "MBPP/485",
+      "license": "Apache-2.0",
+      "model": "groq:allam-2-7b",
+      "date": "2026-12-20"
+    }
+  }
+}

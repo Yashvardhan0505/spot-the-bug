@@ -68,10 +68,14 @@ class Gemini(Provider):
     key_name = "GEMINI_API_KEY"
     interval = 6.5  # the free tier allows about 10 requests a minute
     base = "https://generativelanguage.googleapis.com/v1beta"
+    thinking = None  # e.g. "low": the gate's fixer otherwise thinks for minutes per answer
 
     def request(self, model, prompt, temperature):
+        config = {"temperature": temperature}
+        if self.thinking:
+            config["thinkingConfig"] = {"thinkingLevel": self.thinking}
         return (f"{self.base}/models/{model}:generateContent", {"x-goog-api-key": self.key},
-                {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": temperature}})
+                {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": config})
 
     @staticmethod
     def reply(data):

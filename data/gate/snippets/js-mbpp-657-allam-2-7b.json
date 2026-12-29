@@ -1,0 +1,35 @@
+{
+  "id": "js-mbpp-657-allam-2-7b",
+  "public": {
+    "language": "javascript",
+    "task": "Write a function to find the first digit in factorial of a given number.",
+    "code": [
+      "function first_Digit(num) {",
+      "  let factorial = 1;",
+      "  while (num > 0) {",
+      "    factorial *= num;",
+      "    num--;",
+      "  }",
+      "  return factorial % 10;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 7,
+    "fixed_line": "  return Number(factorial.toString()[0]);",
+    "bug_type": "logic",
+    "explanation": "The code currently uses the modulo operator to return the last digit of the factorial instead of the first. For inputs like 5, the factorial is 120, and taking the modulo 10 yields 0 instead of the leading digit 1. Converting the factorial to a string and taking the first character correctly extracts the leading digit.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(first_Digit(5), 1);",
+      "assert.deepStrictEqual(first_Digit(10), 3);",
+      "assert.deepStrictEqual(first_Digit(7), 5);"
+    ],
+    "source": {
+      "problem": "MBPP/657",
+      "license": "Apache-2.0",
+      "model": "groq:allam-2-7b",
+      "date": "2026-12-20"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "js-mbpp-962-allam-2-7b",
+  "public": {
+    "language": "javascript",
+    "task": "Find the sum of all even natural numbers within the range l and r.",
+    "code": [
+      "function sum_Even(l, r) {",
+      "    let sum = 0;",
+      "    for (let i = l; i <= r; i += 2) {",
+      "        sum += i;",
+      "    }",
+      "    return sum;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 3,
+    "fixed_line": "    for (let i = l + (l % 2); i <= r; i += 2) {",
+    "bug_type": "edge-case",
+    "explanation": "The loop starts at `l`, which fails when `l` is odd (e.g., `sum_Even(3, 8)`), causing it to sum odd numbers instead of even numbers. Adjusting the starting index to the first even number greater than or equal to `l` ensures the range is correctly filtered for even numbers.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(sum_Even(2, 5), 6);",
+      "assert.deepStrictEqual(sum_Even(3, 8), 18);",
+      "assert.deepStrictEqual(sum_Even(4, 6), 10);"
+    ],
+    "source": {
+      "problem": "MBPP/962",
+      "license": "Apache-2.0",
+      "model": "groq:allam-2-7b",
+      "date": "2026-12-20"
+    }
+  }
+}

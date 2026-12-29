@@ -1,0 +1,201 @@
+{"model": "groq:allam-2-7b", "problem": "humaneval-39", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-318", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-318-gemini-3-1-flash-lite", "line": 3, "fixed_line": "  return Math.floor(Math.pow(side, 3));"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-318", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "humaneval-1", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-247", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-862", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "two right answers: line 10 `if False:` or line 11 `pass`"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-657", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-657-allam-2-7b", "line": 7, "fixed_line": "  return Number(factorial.toString()[0]);"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-549", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-549-allam-2-7b", "line": 3, "fixed_line": "  for (let i = 1, count = 0; count < n; i += 2, count++) {"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-389", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-433", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-433", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:openai/gpt-oss-20b", "problem": "mbpp-433", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-433", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-765", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too long for a round (33 lines)"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-610", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-258", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-713", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-415", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-415", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too long for a round (32 lines)"}
+{"model": "groq:openai/gpt-oss-20b", "problem": "mbpp-415", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-415", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-740", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-336", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-336-gemma-4-26b-a4b-it", "line": 16, "fixed_line": "  return month_name === \"February\";"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-336", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:openai/gpt-oss-20b", "problem": "mbpp-73", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-73", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "humaneval-63", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-772", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-962", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-962-allam-2-7b", "line": 3, "fixed_line": "    for (let i = l + (l % 2); i <= r; i += 2) {"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-170", "language": "python", "verdict": "kept", "date": "2026-12-29", "snippet": "py-mbpp-170-allam-2-7b", "line": 3, "fixed_line": "    for i in range(start, end + 1):"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-211", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-516", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-417", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-233", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "humaneval-93", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-859", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-615", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-615-gemini-3-1-flash-lite", "line": 2, "fixed_line": "  return data[0].map((_, colIndex) => data.map(row => row[colIndex])).map(subArray => {"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-615", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-410", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-443", "language": "python", "verdict": "kept", "date": "2026-12-29", "snippet": "py-mbpp-443-gemini-3-1-flash-lite", "line": 3, "fixed_line": "    return min(negatives) if negatives else None"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-443", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-530", "language": "python", "verdict": "kept", "date": "2026-12-29", "snippet": "py-mbpp-530-allam-2-7b", "line": 6, "fixed_line": "    return round(count_negatives / len(arr), 2)"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-842", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-219", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-219", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:openai/gpt-oss-20b", "problem": "mbpp-219", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-219", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-485", "language": "python", "verdict": "kept", "date": "2026-12-29", "snippet": "py-mbpp-485-allam-2-7b", "line": 20, "fixed_line": "    return rev_str == str(num)"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-266", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-407", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-407", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:openai/gpt-oss-20b", "problem": "mbpp-407", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-407", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-473", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-473", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-243", "language": "python", "verdict": "kept", "date": "2026-12-29", "snippet": "py-mbpp-243-gemini-3-1-flash-lite", "line": 9, "fixed_line": "    return [tuple(v + [len(v) - 1]) for v in groups.values()]"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-243", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-195", "language": "python", "verdict": "kept", "date": "2026-12-29", "snippet": "py-mbpp-195-allam-2-7b", "line": 1, "fixed_line": "def first(arr, target, end, start=0):"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-751", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "humaneval-17", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-308", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "humaneval-100", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-788", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-711", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-434", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-434", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:openai/gpt-oss-20b", "problem": "mbpp-434", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-434", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "humaneval-146", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-31", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too long for a round (35 lines)"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-31", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too long for a round (94 lines)"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-845", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-524", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-969", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-723", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "two right answers: line 2 `result = sum(map(lambda x, y: x == y, list1, list2))` or line 3 `return sum(map(lambda x, y: x == y, list1, list2))`"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-78", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-769", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-769", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-769", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-186", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'Not Matched!'"}
+{"model": "groq:openai/gpt-oss-20b", "problem": "mbpp-186", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'Not Matched!'"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-186", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'Not Matched!'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-552", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-552", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:openai/gpt-oss-20b", "problem": "mbpp-552", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-552", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-736", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-707", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-310", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:openai/gpt-oss-20b", "problem": "mbpp-310", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-310", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "humaneval-142", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "humaneval-66", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-160", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'No solution'"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-160", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'No solution'"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-160", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'No solution'"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-929", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-585", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-840", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-840", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:openai/gpt-oss-20b", "problem": "mbpp-840", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-840", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-453", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-191", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-786", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-963", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'no real solution'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "humaneval-32", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too long for a round (34 lines)"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-327", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-198", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-134", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-773", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-652", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-523", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'Valid string.'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-717", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "two right answers: line 4 `variance = sum((x - mean) ** 2 for x in data) / (n - 1)` or line 5 `return (sum((x - mean) ** 2 for x in data) / (n - 1)) ** 0.5`"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-602", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'None'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-704", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-592", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-354", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-160", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'No solution'"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-211", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-787", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'Found a match!'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-776", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-838", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-755", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-755-gemini-3-1-flash-lite", "line": 15, "fixed_line": "  return secondSmallest === Infinity ? null : secondSmallest;"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-190", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-570", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-233", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-303", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-337", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'Not matched!'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "humaneval-132", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-188", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-617", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-402", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-511", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-511-gemini-3-1-flash-lite", "line": 8, "fixed_line": "        minSum = Math.min(minSum, currentSum + factor1 + factor2);"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-535", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-462", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-880", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'No solutions'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-471", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-182", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-180", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-912", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-879", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'Found a match!'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-339", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too long for a round (31 lines)"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-146", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "two right answers: line 4 `total = str.charCodeAt(0);` or line 6 `return str.charCodeAt(0);`"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-143", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-900", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-248", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-346", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-963", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'no real solution'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-374", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'bac'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-314", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-944", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-705", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-705-gemini-3-1-flash-lite", "line": 8, "fixed_line": "        return a[i] < b[i] ? -1 : a[i] > b[i] ? 1 : 0;"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-136", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-794", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'Not matched!'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-884", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-327", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-186", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'Not Matched!'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-70", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'All tuples do not have same length'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-312", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-236", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-879", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'Found a match!'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-609", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-867", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-884", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-235", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-48", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-431", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-198", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-362", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-254", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "humaneval-130", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-humaneval-130-gemini-3-1-flash-lite", "line": 12, "fixed_line": "            res[i] = res[i - 1] + res[i - 2] + (1 + (i + 1) / 2);"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-712", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-16", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'Not matched!'"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-603", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-183", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-134", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-138", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-248", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-248-gemini-3-1-flash-lite", "line": 3, "fixed_line": "  for (let i = 1; i <= n; i++) {"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-121", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-243", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "gemini:gemma-4-26b-a4b-it", "problem": "mbpp-523", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'Valid string.'"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-293", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "two right answers: line 2 `c = (a**2 + b**2) ** 0.5` or line 3 `return ((a ** 2 + b ** 2) ** 0.5)`"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-355", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-835", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-835-allam-2-7b", "line": 4, "fixed_line": "  const avg = diffY / diffX;"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-887", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "groq:allam-2-7b", "problem": "humaneval-32", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-327", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:allam-2-7b", "problem": "humaneval-36", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:openai/gpt-oss-20b", "problem": "mbpp-963", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "a test expects text the prompt never showed: 'no real solution'"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-232", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "two right answers: line 2 `dataset = sorted(dataset, reverse=True)` or line 3 `return sorted(dataset, reverse=True)[:n]`"}
+{"model": "groq:allam-2-7b", "problem": "humaneval-94", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too long for a round (32 lines)"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-150", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-198", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-134", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:openai/gpt-oss-20b", "problem": "humaneval-32", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "too long for a round (46 lines)"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-338", "language": "python", "verdict": "rejected", "date": "2026-12-29", "reason": "two right answers: line 5 `for end in range(start, n):` or line 2 `n = len(s) + 1`"}
+{"model": "groq:openai/gpt-oss-20b", "problem": "mbpp-327", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "every model failed this problem, so its test is suspect"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-720", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "too short: there is only one line worth clicking"}
+{"model": "gemini:gemini-3.1-flash-lite", "problem": "mbpp-383", "language": "javascript", "verdict": "rejected", "date": "2026-12-29", "reason": "no one-line fix found that passes every test"}
+{"model": "groq:allam-2-7b", "problem": "mbpp-611", "language": "javascript", "verdict": "kept", "date": "2026-12-29", "snippet": "js-mbpp-611-allam-2-7b", "line": 4, "fixed_line": "    const max_so_far = arr[i][n];"}
