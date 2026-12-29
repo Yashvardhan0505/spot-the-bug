@@ -5,12 +5,19 @@ import { Code } from "./Code.tsx";
 
 const LANGUAGE = { python: "Python", javascript: "JavaScript" };
 
-export function Play({ round, onRound }: { round: Round; onRound: (round: Round) => void }) {
-  // A new key per question resets the picks and the clock.
-  return <Ask key={round.question!.index} round={round} question={round.question!} onRound={onRound} />;
+interface Props {
+  round: Round;
+  onRound: (round: Round) => void;
+  onLeave: () => void;
 }
 
-function Ask({ round, question, onRound }: { round: Round; question: Question; onRound: (round: Round) => void }) {
+export function Play(props: Props) {
+  // A new key per question resets the picks and the clock.
+  const question = props.round.question!;
+  return <Ask key={question.index} {...props} question={question} />;
+}
+
+function Ask({ round, question, onRound, onLeave }: Props & { question: Question }) {
   const [line, setLine] = useState<number | null>(null);
   const [type, setType] = useState<BugType | null>(null);
   const [verdict, setVerdict] = useState<Verdict | null>(null);
@@ -93,9 +100,12 @@ function Ask({ round, question, onRound }: { round: Round; question: Question; o
       )}
 
       <p role="alert" className="error">{error}</p>
+      <div className="row">
       <button className="primary" disabled={busy || (!verdict && (line === null || type === null))}>
         {verdict ? (last ? "See your result" : "Next question") : "Check my answer"}
       </button>
+      <button type="button" onClick={onLeave}>Leave round</button>
+      </div>
       {!verdict && <p className="hint keys">Keyboard: Tab to a list, arrow keys to choose, Enter to check.</p>}
     </form>
   );

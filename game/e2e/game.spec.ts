@@ -112,6 +112,41 @@ test("losing the connection keeps the picks and says what to do", async ({ page 
   await expect(page.getByRole("heading", { level: 2 })).toBeVisible();
 });
 
+test("a look at the leaderboard keeps the clock, the picks and the verdict; leaving goes home", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/");
+  await page.getByRole("button", { name: "Random round" }).click();
+  await page.locator("input[name=line]:enabled").first().check();
+  await page.clock.fastForward(20_000);
+  await expect(page.locator(".clock")).toContainText(/0:2\d/);
+  await page.getByRole("link", { name: "Leaderboard" }).click();
+  await expect(page.getByRole("heading", { name: "Leaderboard" })).toBeVisible();
+  await expect(page.locator(".clock")).toBeHidden();
+  await page.getByRole("link", { name: "Spot the Bug" }).click();
+  await expect(page.locator(".clock")).toContainText(/0:2\d/);
+  await expect(page.locator("input[name=line]:checked")).toHaveCount(1);
+  await page.locator("input[name=type]").first().check();
+  await page.getByRole("button", { name: "Check my answer" }).click();
+  await expect(page.locator(".verdict")).toBeVisible();
+  await page.getByRole("link", { name: "Stats" }).click();
+  await page.goBack();
+  await expect(page.locator(".verdict")).toBeVisible();
+  await page.getByRole("button", { name: "Leave round" }).click();
+  await expect(page.getByRole("button", { name: "Random round" })).toBeVisible();
+});
+
+test("a reload without a connection doesn't lose the round", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Random round" }).click();
+  const task = await page.locator(".task").textContent();
+  await page.route("**/api/**", (route) => route.abort());
+  await page.reload();
+  await expect(page.getByRole("alert")).toContainText("Your round is saved");
+  await page.unroute("**/api/**");
+  await page.reload();
+  await expect(page.locator(".task")).toHaveText(task!);
+});
+
 test("dark mode is readable too", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");

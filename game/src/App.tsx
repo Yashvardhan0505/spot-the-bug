@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { BONUS_SECONDS, type Mode, type Round } from "../shared/api.ts";
-import { nextQuestion, startRound } from "./api.ts";
+import { ApiError, nextQuestion, startRound } from "./api.ts";
 import { Play } from "./Play.tsx";
 import { Result } from "./Result.tsx";
 import { Leaderboard, StatsPage } from "./Tables.tsx";
@@ -33,7 +33,15 @@ export function App() {
     const read = () => setPage(location.hash.slice(1));
     addEventListener("hashchange", read);
     const id = store.get();
-    if (id) nextQuestion(id).then(setRoundState, () => store.set(null)).finally(() => setResuming(false));
+    if (id) {
+      nextQuestion(id)
+        .then(setRoundState, (e: Error) => {
+          // Forget the round only if the server says it is gone, not when the connection dropped.
+          if (e instanceof ApiError && (e.status === 404 || e.status === 410)) store.set(null);
+          else setError(`${e.message} Your round is saved; reload to continue it.`);
+        })
+        .finally(() => setResuming(false));
+    }
     return () => removeEventListener("hashchange", read);
   }, []);
 
@@ -48,24 +56,29 @@ export function App() {
     setBusy(false);
   }
 
+  const other = page.startsWith("leaderboard") ? <Leaderboard mode={page.endsWith("random") ? "random" : "daily"} />
+    : page === "stats" ? <StatsPage /> : null;
+
   return (
     <>
       <header>
         <a href="#" className="logo" onClick={() => round && !round.question && setRound(null)}>Spot the Bug</a>
         <nav aria-label="Pages"><a href="#leaderboard-daily">Leaderboard</a> <a href="#stats">Stats</a></nav>
       </header>
-      <main>{content()}</main>
+      <main>
+        {/* The round stays on the page, only hidden, so its clock and picks survive a look at the leaderboard. */}
+        <div hidden={other !== null}>{game()}</div>
+        {other}
+      </main>
       <footer>
         <a href="https://github.com/Yashvardhan0505/spot-the-bug">Source on GitHub</a>. The game keeps a random id in your browser and your answers; nothing else about you.
       </footer>
     </>
   );
 
-  function content() {
-    if (page.startsWith("leaderboard")) return <Leaderboard mode={page.endsWith("random") ? "random" : "daily"} />;
-    if (page === "stats") return <StatsPage />;
+  function game() {
     if (resuming) return <p>Loading…</p>;
-    if (round?.question) return <Play round={round} onRound={setRound} />;
+    if (round?.question) return <Play round={round} onRound={setRound} onLeave={() => setRound(null)} />;
     if (round) {
       return (
         <>
