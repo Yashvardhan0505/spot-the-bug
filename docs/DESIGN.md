@@ -110,7 +110,8 @@ rounding halves to even, so a JavaScript answer can fail a test that only
 Python's rules pass. Human review (step 3) catches those.
 
 **Models.** Free tiers of Google AI Studio (Gemini and Gemma) and Groq (open
-models such as gpt-oss and ALLaM), called over plain HTTPS. Keys come from
+models such as gpt-oss and ALLaM), called over plain HTTPS, and models on
+your own computer through Ollama, which have no daily limit. Keys come from
 `.env`, which git ignores, and travel in headers, never in URLs. The free
 limits are per model and small: Groq allows 100 requests a day per model,
 and Gemini's lite models a few hundred. So each model runs in its own thread
@@ -163,12 +164,14 @@ line would do. For each candidate, in order:
    - a test expects text no model could know, such as `"Found a match!"`,
      that is neither in the prompt nor built from the test's own input. Run 1
      has these because its MBPP prompts showed only one test.
-2. **One line must fix it.** A model suggests a replacement for one line, and
-   the sandbox runs every test on it. It gets one retry. Two statements
+2. **One line must fix it.** The sandbox first tries every small edit of every
+   line: delete it, swap an operator, shift a number by one. That needs no AI
+   and finds fixes a model missed. If none passes every test, a model suggests
+   a replacement for one line. It gets one retry. Two statements
    joined with `;` don't count as one line.
 3. **No other line may fix it.** Two searches, both run in the sandbox:
-   - every small edit of every other line: delete it, swap an operator, shift
-     a number by one. This gives the same answer every time;
+   - the same small edits, on every other line. This gives the same answer
+     every time;
    - the model's own attempts on other lines, up to five, three times over.
      These can find bigger rewrites, but vary from run to run: three rounds
      missed a second fix (`continue` to `pass`) that the small edits catch.

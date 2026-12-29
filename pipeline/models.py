@@ -3,7 +3,7 @@
 A model is named "provider:model", e.g. "groq:openai/gpt-oss-20b". Keys
 come from the environment or from .env (never committed): GEMINI_API_KEY
 for Google AI Studio, GROQ_API_KEY for Groq. They go in request headers,
-never in URLs.
+never in URLs. "ollama" models run on this computer and need no key.
 
     python -m pipeline.models      # list the models your keys can use
 """
@@ -107,7 +107,17 @@ class Groq(Provider):
         return sorted(m["id"] for m in data.get("data", []))
 
 
-PROVIDERS = {"gemini": Gemini, "groq": Groq}
+class Ollama(Groq):
+    """Models on this computer (https://ollama.com): no key, no daily limit. Same API shape as Groq's."""
+    interval = 0.0
+    base = "http://localhost:11434/v1"
+
+    def __init__(self):
+        self.key = "unused"
+        self.next_time = 0.0
+
+
+PROVIDERS = {"gemini": Gemini, "groq": Groq, "ollama": Ollama}
 
 
 def _post(url, headers, body):
@@ -141,5 +151,5 @@ if __name__ == "__main__":
     for name, cls in PROVIDERS.items():
         try:
             print(f"{name}:", ", ".join(cls().models()))
-        except RuntimeError as e:
+        except (RuntimeError, OSError) as e:  # no key, or Ollama isn't running
             print(f"{name}: {e}")

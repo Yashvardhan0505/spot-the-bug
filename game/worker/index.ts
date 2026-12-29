@@ -176,7 +176,7 @@ async function answer(db: D1Database, id: string, { index, line, bugType }: Reco
     bugType: secret.bug_type,
     explanation: secret.explanation,
     proofTest: secret.proof_test,
-    model: model === "hand-written" ? null : model.replace(/^.*[:/]/, ""),
+    model: model === "hand-written" ? null : model.replace(/^[^:]*:/, "").replace(/^.*\//, ""),
   };
 }
 

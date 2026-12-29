@@ -31,7 +31,7 @@ def main():
     for model in sorted({m for m, _ in by_model}):
         n = sum(v for (m, _), v in by_model.items() if m == model)
         bad = by_model[(model, "wrong")] + by_model[(model, "timeout")]
-        rows.append((model.split(":")[1], n, bad, by_model[(model, "typo")], f"{100 * bad / n:.0f}%"))
+        rows.append((model.split(":", 1)[1], n, bad, by_model[(model, "typo")], f"{100 * bad / n:.0f}%"))
     print(f"{len(attempts)} attempts\n")
     print(table(["Model", "Attempts", "Wrong answers", "Broken as written", "Share wrong"],
                 sorted(rows, key=lambda r: -r[1])))

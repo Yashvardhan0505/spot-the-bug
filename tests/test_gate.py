@@ -36,7 +36,7 @@ def fixer(*replies):
 FIX = {"line": 3, "fixed_line": "    return a + b", "bug_type": "logic",
        "task": "Add two numbers.", "explanation": "It subtracts instead of adding, so add(2, 3) gives -1."}
 NO_OTHERS = [{"fixes": []}] * gate.ROUNDS
-ONE_LINE_BUG = ["def add(a, b):", '    """Add two numbers."""', "    return a - b"]
+ONE_LINE_BUG = ["def add(a, b):", '    """Add two numbers."""', "    return a * a"]  # no small edit fixes it
 
 
 class GateTest(unittest.TestCase):
@@ -58,7 +58,7 @@ class GateTest(unittest.TestCase):
         self.assertEqual(s["secret"]["proof_test"], list(ADD.tests))
 
     def test_two_lines_that_can_fix_it_is_rejected(self):
-        code = ["def add(a, b):", "    c = a - b", "    return c"]
+        code = ["def add(a, b):", "    c = a * a", "    return c"]
         first = {**FIX, "line": 2, "fixed_line": "    c = a + b"}
         other = {**FIX, "line": 3, "fixed_line": "    return a + b"}
         no_good = {"line": 1, "fixed_line": "def add(b, a):"}  # every attempt is tried, not just the first
@@ -80,7 +80,7 @@ class GateTest(unittest.TestCase):
         self.assertEqual(kept, 1)
 
     def test_unusable_replies_are_rejected_not_crashed(self):
-        for reply in ("no json here", {"line": 99, "fixed_line": "x"}, {"line": 3, "fixed_line": "    return a - b"},
+        for reply in ("no json here", {"line": 99, "fixed_line": "x"}, {"line": 3, "fixed_line": "    return a * a"},
                       {"line": 3, "fixed_line": "    c = 1; return a + b"}):  # two statements on one line
             self.assertFalse(gate.usable(gate.parse_reply(json.dumps(reply)), ONE_LINE_BUG))
         self.assertTrue(gate.usable(FIX, ONE_LINE_BUG))
@@ -116,12 +116,20 @@ class GateTest(unittest.TestCase):
         self.assertIn("", gate.small_edits("  x -= 1;", "javascript"))
         self.assertIn("  x += 1;", gate.small_edits("  x -= 1;", "javascript"))
 
-    def test_a_small_edit_elsewhere_is_found_without_the_fixer(self):
-        code = ["def add(a, b):", "    if a:", "        b = -b", "    return a + b"]
-        fix = {**FIX, "line": 2, "fixed_line": "    if a > 99:"}
-        kept, entry = self.judge(code, fix)  # no more replies: asking the fixer again would crash
+    def test_a_small_edit_is_found_without_asking_for_a_fix(self):
+        kept, entry = self.judge(["def add(a, b):", "    c = b", "    return a - c"], *NO_OTHERS)
+        self.assertEqual((kept, entry["line"], entry["fixed_line"]), (1, 3, "    return a + c"))
+        s = json.loads(next((self.out / "snippets").glob("*.json")).read_text(encoding="utf-8"))
+        self.assertEqual(list(Draft202012Validator(gate.SCHEMA).iter_errors(s)), [])
+
+    def test_small_edits_on_two_lines_are_two_right_answers(self):
+        kept, entry = self.judge(["def add(a, b):", "    b = -b", "    return a + b"])  # asking would crash
         self.assertEqual(kept, 0)
-        self.assertIn("or line 3 `pass`", entry["reason"])
+        self.assertIn("or line 3 `return a - b`", entry["reason"])
+
+    def test_edits_only_leaves_the_rest_for_later(self):
+        kept = gate.gate([record(ONE_LINE_BUG)], [ADD], fixer(), self.out, sandbox=False, edits_only=True, log=lambda m: None)
+        self.assertEqual((kept, (self.out / "log.jsonl").read_text(encoding="utf-8")), (0, ""))
 
     def test_code_with_one_real_line_is_dropped_in_both_languages(self):
         for code in (["def add(a, b):", "    return a - b"], ["function add(a, b) {", "  return a - b;", "}"]):

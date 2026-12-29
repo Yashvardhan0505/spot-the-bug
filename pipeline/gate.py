@@ -9,14 +9,17 @@ For each candidate in the run logs, in order:
    30 lines) or too short to be a puzzle (under 3 lines of real code), if every model failed its problem (the test itself is usually
    odd), or if a test expects text the prompt never showed (no model could
    have guessed "Found a match!").
-2. Ask the fixer model for a one-line fix and prove it in the sandbox: with
-   that one line replaced, every test must pass. One retry, told why the
-   first fix failed.
-3. Look for a fix on any other line: run every small edit of each (delete it,
-   swap an operator, shift a number by one), then up to five of the fixer's
-   attempts, three times. If
-   one also passes every test, the puzzle has two right answers, so it is
+2. Find a one-line fix and prove it in the sandbox: with that one line
+   replaced, every test must pass. Every small edit of every line is tried
+   first (delete it, swap an operator, shift a number by one). If none
+   works, the fixer model suggests one, with one retry.
+3. Look for a fix on any other line the same way: the small edits, then up to
+   five of the fixer's attempts, three times. If one also passes every test, the puzzle has two right answers, so it is
    rejected. This finds most ambiguous puzzles, not provably all of them.
+
+With --edits-only the fixer is asked only in step 3, which saves most of a
+free daily limit. A candidate no small edit fixes is then left for a later
+run without it.
 
 Every decision becomes one JSON line in OUT/log.jsonl (resumable, like the
 run log). Each survivor is written to OUT/snippets/ in the snippet format,
@@ -46,6 +49,7 @@ BUG_TYPES = SCHEMA["properties"]["secret"]["properties"]["bug_type"]["enum"]
 MAX_LINES = SCHEMA["properties"]["public"]["properties"]["code"]["maxItems"]
 PREFIX = {"python": "py", "javascript": "js"}
 MIN_LINES = 3  # lines with real code on them; below that there is only one line worth clicking
+WORKERS = 6  # sandbox runs at the same time
 ROUNDS = 3  # how often to ask the fixer for a second fix; one round misses some
 SWAPS = {
     "<": ["<=", ">", ">="], "<=": ["<", ">", ">="], ">": [">=", "<", "<="], ">=": [">", "<", "<="],
@@ -144,25 +148,33 @@ def usable(fix, code):
     return ";" not in bare or bool(re.match(r"\s*(\}\s*)?for\s*\(", bare))
 
 
-def judge(record, problem, ask, sandbox=True):
-    """Returns (verdict, details): ("kept", fix) or ("rejected", reason)."""
-    code = [*problem.imports, *record["code"]]
-    hint = ""
-    for _ in range(2):  # one retry, told what was wrong with the first reply
-        fix = parse_reply(ask(question(record, problem, FIRST_FIX + hint + FIX_REPLY.format(bug_types=", ".join(BUG_TYPES)))))
-        if not usable(fix, code):
-            hint = " Your last reply was not a usable one-line fix."
-        elif passes(record, problem, fix, sandbox):
-            break
-        else:
-            hint = f" Replacing line {fix['line']} with `{fix['fixed_line']}` did not pass the tests."
-    else:
+def judge(record, problem, ask, sandbox=True, edits_only=False):
+    """Returns (verdict, details): ("kept", fix), ("rejected", reason), or ("later", None) if edits_only found nothing."""
+    fix = small_fix(record, problem, sandbox)
+    if fix is None and edits_only:
+        return "later", None
+    fix = fix or suggested_fix(record, problem, ask, sandbox)
+    if fix is None:
         return "rejected", "no one-line fix found that passes every test"
     other = second_fix(record, problem, fix, ask, sandbox)
     if other:
         return "rejected", (f"two right answers: line {fix['line']} `{fix['fixed_line'].strip()}` "
                             f"or line {other['line']} `{other['fixed_line'].strip()}`")
     return "kept", fix
+
+
+def suggested_fix(record, problem, ask, sandbox):
+    """The fixer model's one-line fix if it passes every test, or None after one retry."""
+    code, hint = [*problem.imports, *record["code"]], ""
+    for _ in range(2):  # the retry is told what was wrong with the first reply
+        fix = parse_reply(ask(question(record, problem, FIRST_FIX + hint + FIX_REPLY.format(bug_types=", ".join(BUG_TYPES)))))
+        if not usable(fix, code):
+            hint = " Your last reply was not a usable one-line fix."
+        elif passes(record, problem, fix, sandbox):
+            return fix
+        else:
+            hint = f" Replacing line {fix['line']} with `{fix['fixed_line']}` did not pass the tests."
+    return None
 
 
 def small_edits(line, language):
@@ -176,16 +188,27 @@ def small_edits(line, language):
     return [e for e in dict.fromkeys(edits) if e.strip() != line.strip()]
 
 
+def small_fix(record, problem, sandbox, skip=None):
+    """The first small edit, on any line but skip, that makes every test pass; or None."""
+    code = [*problem.imports, *record["code"]]
+    edits = [{"line": n, "fixed_line": e} for n, line in enumerate(code, 1) if n != skip and line.strip()
+             for e in small_edits(line, record["language"])]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for start in range(0, len(edits), WORKERS):  # in batches, so a find stops the rest
+            batch = edits[start:start + WORKERS]
+            for edit, passed in zip(batch, list(pool.map(lambda e: passes(record, problem, e, sandbox, timeout=3), batch))):
+                if passed:
+                    return edit
+    return None
+
+
 def second_fix(record, problem, fix, ask, sandbox=True):
     """A fix on another line that passes every test too, or None if neither the small edits of every other
     line nor ROUNDS rounds of the fixer's attempts find one."""
     code, tried = [*problem.imports, *record["code"]], []
-    edits = [{"line": n, "fixed_line": e} for n, line in enumerate(code, 1) if n != fix["line"] and line.strip()
-             for e in small_edits(line, record["language"])]
-    with ThreadPoolExecutor(4) as pool:
-        for edit, passed in zip(edits, pool.map(lambda e: passes(record, problem, e, sandbox, timeout=3), edits)):
-            if passed:
-                return edit
+    edit = small_fix(record, problem, sandbox, skip=fix["line"])
+    if edit:
+        return edit
     for _ in range(ROUNDS):
         text = OTHER_FIXES.format(line=fix["line"], fixed=fix["fixed_line"], tried="".join(
             f"\nAlready tried, fails: line {t['line']} `{t['fixed_line']}`" for t in tried))
@@ -217,17 +240,17 @@ def passes(record, problem, fix, sandbox, timeout=10):
 
 def snippet(record, problem, fix):
     """The survivor in the snippet format; task, bug type and explanation are drafts for step 3."""
-    model = re.sub(r"[^a-z0-9]+", "-", record["model"].split(":")[-1].split("/")[-1].lower()).strip("-")
+    model = re.sub(r"[^a-z0-9]+", "-", record["model"].split(":", 1)[-1].split("/")[-1].lower()).strip("-")
     sid = f"{PREFIX[record['language']]}-{record['problem']}-{model}"
     return {
         "id": sid,
-        "public": {"language": record["language"], "task": str(fix.get("task", ""))[:200],
+        "public": {"language": record["language"], "task": str(fix.get("task") or record["prompt"].split("\n")[0])[:200],
                    "difficulty": "medium",  # a reviewer sets it in step 3
                    "code": [*problem.imports, *record["code"]]},
         "secret": {
             "faulty_line": fix["line"], "fixed_line": fix["fixed_line"],
             "bug_type": fix.get("bug_type") if fix.get("bug_type") in BUG_TYPES else "logic",
-            "explanation": str(fix.get("explanation", ""))[:600],
+            "explanation": str(fix.get("explanation") or "To be written in review.")[:600],
             "proof_test": list(problem.tests),
             "source": {"problem": problem.source, "license": problem.license, "model": record["model"],
                        "date": record["date"]},
@@ -243,7 +266,7 @@ def all_failed_problems(records, at_least=3):
     return {k for k, v in results.items() if len(v) >= at_least and all(v)}
 
 
-def gate(records, problems, ask, out, *, sandbox=True, log=print):
+def gate(records, problems, ask, out, *, sandbox=True, edits_only=False, log=print):
     """Judges every candidate in records not yet in out/log.jsonl. Returns how many are kept in total."""
     out = Path(out)
     (out / "snippets").mkdir(parents=True, exist_ok=True)
@@ -264,7 +287,9 @@ def gate(records, problems, ask, out, *, sandbox=True, log=print):
                 continue
             problem = by_key[(r["problem"], r["language"])]
             reason = drop_reason(r, problem, by_key[(r["problem"], "python")], all_failed)
-            verdict, details = ("rejected", reason) if reason else judge(r, problem, ask, sandbox)
+            verdict, details = ("rejected", reason) if reason else judge(r, problem, ask, sandbox, edits_only)
+            if verdict == "later":
+                continue
             entry = {"model": r["model"], "problem": r["problem"], "language": r["language"], "verdict": verdict,
                      "date": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
             if verdict == "kept":
@@ -293,6 +318,7 @@ def main(argv):
     p.add_argument("--fixer", required=True, help="provider:model that suggests fixes, e.g. gemini:gemini-3.5-flash-lite")
     p.add_argument("--out", type=Path, required=True, help="folder for log.jsonl and snippets/, e.g. data/gate")
     p.add_argument("--thinking", choices=["low", "high"], help="Gemini thinking level (default: the model's own)")
+    p.add_argument("--edits-only", action="store_true", help="judge only candidates a small edit can fix")
     args = p.parse_args(argv)
     load_env()
     provider, _, model = args.fixer.partition(":")
@@ -302,7 +328,7 @@ def main(argv):
     records = [json.loads(l) for path in args.runs for l in path.read_text(encoding="utf-8").splitlines()]
     pull_images({r["language"] for r in records})
     try:
-        kept = gate(records, problem_sets.load(), ask, args.out)
+        kept = gate(records, problem_sets.load(), ask, args.out, edits_only=args.edits_only)
     except RuntimeError as e:  # a rate limit or outage: everything so far is logged, so just run again later
         print(f"stopped: {e}\nrun the same command again later to continue")
         return 1
