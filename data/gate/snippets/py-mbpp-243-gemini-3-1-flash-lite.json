@@ -1,0 +1,35 @@
+{
+  "id": "py-mbpp-243-gemini-3-1-flash-lite",
+  "public": {
+    "language": "python",
+    "task": "Write a function to sort and format a list of tuples by the frequency of their first elements.",
+    "code": [
+      "def sort_on_occurence(data):",
+      "    from collections import OrderedDict",
+      "    groups = OrderedDict()",
+      "    for key, val in data:",
+      "        if key not in groups:",
+      "            groups[key] = [key, val]",
+      "        else:",
+      "            groups[key].append(val)",
+      "    return [tuple(v) for v in groups.values()]"
+    ]
+  },
+  "secret": {
+    "faulty_line": 9,
+    "fixed_line": "    return [tuple(v + [len(v) - 1]) for v in groups.values()]",
+    "bug_type": "logic",
+    "explanation": "The original code fails because the test outputs require appending the count of occurrences to the end of each grouped tuple. For any input, simply collecting the grouped values misses the frequency integer expected at the end of the resulting tuples. Adding the length minus one (to account for the key) to each group list satisfies the required format.",
+    "proof_test": [
+      "assert sort_on_occurence([(1, 'Jake'), (2, 'Bob'), (1, 'Cara')]) == [(1, 'Jake', 'Cara', 2), (2, 'Bob', 1)]",
+      "assert sort_on_occurence([('b', 'ball'), ('a', 'arm'), ('b', 'b'), ('a', 'ant')]) == [('b', 'ball', 'b', 2), ('a', 'arm', 'ant', 2)]",
+      "assert sort_on_occurence([(2, 'Mark'), (3, 'Maze'), (2, 'Sara')]) == [(2, 'Mark', 'Sara', 2), (3, 'Maze', 1)]"
+    ],
+    "source": {
+      "problem": "MBPP/243",
+      "license": "Apache-2.0",
+      "model": "gemini:gemini-3.1-flash-lite",
+      "date": "2026-12-20"
+    }
+  }
+}

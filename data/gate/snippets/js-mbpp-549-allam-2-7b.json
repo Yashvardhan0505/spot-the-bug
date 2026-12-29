@@ -1,0 +1,34 @@
+{
+  "id": "js-mbpp-549-allam-2-7b",
+  "public": {
+    "language": "javascript",
+    "task": "Find the sum of the fifth power of the first n odd natural numbers.",
+    "code": [
+      "function odd_Num_Sum(n) {",
+      "  let sum = 0;",
+      "  for (let i = 1; i <= n; i += 2) {",
+      "    sum += Math.pow(i, 5);",
+      "  }",
+      "  return sum;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 3,
+    "fixed_line": "  for (let i = 1, count = 0; count < n; i += 2, count++) {",
+    "bug_type": "logic",
+    "explanation": "The loop increments `i` by 2 on each iteration instead of tracking the count of numbers. For `n = 2`, it stops immediately after `i = 1` because `i <= 2` becomes false for the next odd number `3`. Replacing the loop condition allows correctly iterating `n` times to include the first `n` odd numbers.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(odd_Num_Sum(1), 1);",
+      "assert.deepStrictEqual(odd_Num_Sum(2), 244);",
+      "assert.deepStrictEqual(odd_Num_Sum(3), 3369);"
+    ],
+    "source": {
+      "problem": "MBPP/549",
+      "license": "Apache-2.0",
+      "model": "groq:allam-2-7b",
+      "date": "2026-12-20"
+    }
+  }
+}

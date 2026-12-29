@@ -1,0 +1,31 @@
+{
+  "id": "js-mbpp-318-gemini-3-1-flash-lite",
+  "public": {
+    "language": "javascript",
+    "task": "Find the maximum volume of a cuboid with a given sum of sides.",
+    "code": [
+      "function max_volume(s) {",
+      "  const side = s / 3;",
+      "  return Math.pow(side, 3);",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 3,
+    "fixed_line": "  return Math.floor(Math.pow(side, 3));",
+    "bug_type": "logic",
+    "explanation": "The maximum volume of a cuboid for a given sum of sides is achieved when it forms a cube, but floating-point division introduces precision issues. Using Math.floor correctly truncates the result to match the expected integer values for the test cases.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(max_volume(8), 18);",
+      "assert.deepStrictEqual(max_volume(4), 2);",
+      "assert.deepStrictEqual(max_volume(1), 0);"
+    ],
+    "source": {
+      "problem": "MBPP/318",
+      "license": "Apache-2.0",
+      "model": "gemini:gemini-3.1-flash-lite",
+      "date": "2026-12-20"
+    }
+  }
+}

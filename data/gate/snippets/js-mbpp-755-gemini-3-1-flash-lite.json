@@ -1,0 +1,43 @@
+{
+  "id": "js-mbpp-755-gemini-3-1-flash-lite",
+  "public": {
+    "language": "javascript",
+    "task": "Write a function to find the second smallest number in a list.",
+    "code": [
+      "function second_smallest(arr) {",
+      "  let smallest = Infinity;",
+      "  let secondSmallest = Infinity;",
+      "",
+      "  for (let i = 0; i < arr.length; i++) {",
+      "    const num = arr[i];",
+      "    if (num < smallest) {",
+      "      secondSmallest = smallest;",
+      "      smallest = num;",
+      "    } else if (num < secondSmallest && num !== smallest) {",
+      "      secondSmallest = num;",
+      "    }",
+      "  }",
+      "",
+      "  return secondSmallest;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 15,
+    "fixed_line": "  return secondSmallest === Infinity ? null : secondSmallest;",
+    "bug_type": "edge-case",
+    "explanation": "When the input array lacks a distinct second smallest value (such as having fewer than two unique elements), the function returns Infinity instead of the required null. This happens because secondSmallest retains its initial Infinity value throughout the loop. Returning a conditional check fixes this edge case for all inputs.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(second_smallest([1, 2, -8, -2, 0, -2]), -2);",
+      "assert.deepStrictEqual(second_smallest([1, 1, -0.5, 0, 2, -2, -2]), -0.5);",
+      "assert.deepStrictEqual(second_smallest([2, 2]), null);"
+    ],
+    "source": {
+      "problem": "MBPP/755",
+      "license": "Apache-2.0",
+      "model": "gemini:gemini-3.1-flash-lite",
+      "date": "2026-12-20"
+    }
+  }
+}

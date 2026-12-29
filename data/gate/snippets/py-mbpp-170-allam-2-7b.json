@@ -1,0 +1,31 @@
+{
+  "id": "py-mbpp-170-allam-2-7b",
+  "public": {
+    "language": "python",
+    "task": "Write a function to find the sum of numbers in a list between a specified range of indices inclusive.",
+    "code": [
+      "def sum_range_list(input_list, start, end):",
+      "    result = 0",
+      "    for i in range(start, end):",
+      "        result += input_list[i]",
+      "    return result"
+    ]
+  },
+  "secret": {
+    "faulty_line": 3,
+    "fixed_line": "    for i in range(start, end + 1):",
+    "bug_type": "off-by-one",
+    "explanation": "Python's range function is exclusive of the stop value, which causes it to miss the element at the 'end' index. By changing the range to include 'end + 1', the function correctly sums all elements up to and including the end index for any valid range.",
+    "proof_test": [
+      "assert sum_range_list( [2,1,5,6,8,3,4,9,10,11,8,12],8,10)==29",
+      "assert sum_range_list( [2,1,5,6,8,3,4,9,10,11,8,12],5,7)==16",
+      "assert sum_range_list( [2,1,5,6,8,3,4,9,10,11,8,12],7,10)==38"
+    ],
+    "source": {
+      "problem": "MBPP/170",
+      "license": "Apache-2.0",
+      "model": "groq:allam-2-7b",
+      "date": "2026-12-20"
+    }
+  }
+}

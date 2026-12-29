@@ -1,0 +1,33 @@
+{
+  "id": "js-mbpp-615-gemini-3-1-flash-lite",
+  "public": {
+    "language": "javascript",
+    "task": "Write a function to find average value of the numbers in a given tuple of tuples.",
+    "code": [
+      "function average_tuple(data) {",
+      "  return data.map(subArray => {",
+      "    const sum = subArray.reduce((acc, val) => acc + val, 0);",
+      "    return sum / subArray.length;",
+      "  });",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 2,
+    "fixed_line": "  return data[0].map((_, colIndex) => data.map(row => row[colIndex])).map(subArray => {",
+    "bug_type": "logic",
+    "explanation": "The original code calculates the average of each row instead of each column. By transposing the 2D array from rows to columns before mapping, it correctly computes the average of the numbers at corresponding positions across the tuples.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(average_tuple([[10, 10, 10, 12], [30, 45, 56, 45], [81, 80, 39, 32], [1, 2, 3, 4]]), [30.5, 34.25, 27.0, 23.25]);",
+      "assert.deepStrictEqual(average_tuple([[1, 1, -5], [30, -15, 56], [81, -60, -39], [-10, 2, 3]]), [25.5, -18.0, 3.75]);",
+      "assert.deepStrictEqual(average_tuple([[100, 100, 100, 120], [300, 450, 560, 450], [810, 800, 390, 320], [10, 20, 30, 40]]), [305.0, 342.5, 270.0, 232.5]);"
+    ],
+    "source": {
+      "problem": "MBPP/615",
+      "license": "Apache-2.0",
+      "model": "gemini:gemini-3.1-flash-lite",
+      "date": "2026-12-20"
+    }
+  }
+}

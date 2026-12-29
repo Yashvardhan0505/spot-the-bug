@@ -1,19 +1,22 @@
 """The quality gate: keeps a wrong answer only if changing exactly one line
 fixes it, and no other single line could fix it instead.
 
-    python -m pipeline.gate --runs data/runs/run-1.jsonl --fixer gemini:gemini-3.5-flash --out data/gate
+    python -m pipeline.gate --runs data/runs/run-1.jsonl --fixer gemini:gemini-3.5-flash-lite --out data/gate
 
 For each candidate in the run logs, in order:
 
 1. Drop it without asking anyone if its code is too long for a round (over
-   30 lines), if every model failed its problem (the test itself is usually
+   30 lines) or too short to be a puzzle (under 3 lines of real code), if every model failed its problem (the test itself is usually
    odd), or if a test expects text the prompt never showed (no model could
    have guessed "Found a match!").
 2. Ask the fixer model for a one-line fix and prove it in the sandbox: with
    that one line replaced, every test must pass. One retry, told why the
    first fix failed.
-3. Ask for a fix on any other line. If one also passes every test, the
-   puzzle has two right answers, so it is rejected.
+3. Look for a fix on any other line: run every small edit of each (delete it,
+   swap an operator, shift a number by one), then up to five of the fixer's
+   attempts, three times. If
+   one also passes every test, the puzzle has two right answers, so it is
+   rejected. This finds most ambiguous puzzles, not provably all of them.
 
 Every decision becomes one JSON line in OUT/log.jsonl (resumable, like the
 run log). Each survivor is written to OUT/snippets/ in the snippet format,
@@ -26,6 +29,7 @@ import json
 import re
 import sys
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -41,6 +45,14 @@ SCHEMA = json.loads((ROOT / "schema" / "snippet.schema.json").read_text(encoding
 BUG_TYPES = SCHEMA["properties"]["secret"]["properties"]["bug_type"]["enum"]
 MAX_LINES = SCHEMA["properties"]["public"]["properties"]["code"]["maxItems"]
 PREFIX = {"python": "py", "javascript": "js"}
+MIN_LINES = 3  # lines with real code on them; below that there is only one line worth clicking
+ROUNDS = 3  # how often to ask the fixer for a second fix; one round misses some
+SWAPS = {
+    "<": ["<=", ">", ">="], "<=": ["<", ">", ">="], ">": [">=", "<", "<="], ">=": [">", "<", "<="],
+    "==": ["!="], "!=": ["=="], "===": ["!=="], "!==": ["==="], "+": ["-"], "-": ["+"], "*": ["/"], "/": ["*"],
+    "//": ["/"], "+=": ["-="], "-=": ["+="], "and": ["or"], "or": ["and"], "min": ["max"], "max": ["min"],
+    "True": ["False"], "False": ["True"], "true": ["false"], "false": ["true"], "break": ["continue"],
+}
 
 FIX_PROMPT = """This {language} code is meant to do the task below, but it fails a test.
 
@@ -55,7 +67,9 @@ Tests:
 Error:
 {error}
 
-{ask}
+{ask}"""
+
+FIX_REPLY = """
 
 Reply with only a JSON object, no other text:
 {{"line": <line number>, "fixed_line": "<the whole new line, with its indentation>", \
@@ -65,32 +79,32 @@ Reply with only a JSON object, no other text:
 FIRST_FIX = ("Fix it by replacing exactly one line with one statement (never join statements with ';'). "
              "The fix must be right for every input, not just these tests: never special-case test values.")
 STRINGS = re.compile(r"""(['"`])(?:\\.|(?!\1).)*\1""")
-OTHER_FIX = ("Replacing line {line} with `{fixed}` fixes it. Is there a different one-line fix that "
-             "does not touch line {line}? If there is none, reply {{\"line\": null}}.")
+# Asks for attempts, not for a yes or no: a model that says "no other fix" is often wrong, and the
+# sandbox can test guesses.
+OTHER_FIXES = """Replacing line {line} with `{fixed}` fixes it. A player might click another line instead. \
+Give your best attempts, up to 5, at fixing it by replacing one OTHER line (never line {line}), each on a \
+different line, even if you are not sure they work. Look hard at the return line and at conditions and loops. \
+One statement per line. Don't recompute the whole answer in one line.{tried}
+
+Reply with only a JSON object, no other text:
+{{"fixes": [{{"line": <line number>, "fixed_line": "<the whole new line, with its indentation>"}}]}}"""
 
 
-def expected_texts(problem):
-    """The strings a problem's tests expect, e.g. "Found a match!" (Python tests only)."""
-    texts = set()
-
-    def walk(v):
-        if isinstance(v, str):
-            texts.add(v)
-        elif isinstance(v, (list, tuple)):
-            for x in v:
-                walk(x)
-        elif isinstance(v, dict):
-            for x in v.values():
-                walk(x)
-
+def unguessable_text(problem, prompt):
+    """A text one of the problem's Python tests expects that no model could know, e.g. "Found a match!", or
+    None. Text in the prompt, or built from words in the test's own input, is fair."""
     for line in problem.tests:
         try:
-            node = ast.parse(line).body[0]
-            if isinstance(node, ast.Assert) and isinstance(node.test, ast.Compare):
-                walk(ast.literal_eval(node.test.comparators[0]))
-        except (SyntaxError, IndexError, ValueError, TypeError):
-            pass
-    return texts
+            test = ast.parse(line).body[0].test
+            given = " ".join(ast.unparse(a) for a in test.left.args)
+            expected = ast.parse(ast.unparse(test.comparators[0]))
+        except (SyntaxError, IndexError, AttributeError):
+            continue  # not a plain `assert f(...) == value`
+        for node in ast.walk(expected):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value not in prompt:
+                if not all(word in given for word in re.findall(r"\w+", node.value)):
+                    return node.value
+    return None
 
 
 def drop_reason(record, problem, python_twin, all_failed):
@@ -98,64 +112,107 @@ def drop_reason(record, problem, python_twin, all_failed):
     code = [*problem.imports, *record["code"]]
     if len(code) > MAX_LINES:
         return f"too long for a round ({len(code)} lines)"
+    if sum(bool(line.strip(" \t{}();")) for line in code) < MIN_LINES:
+        return "too short: there is only one line worth clicking"
     if (record["problem"], record["language"]) in all_failed:
         return "every model failed this problem, so its test is suspect"
     if problem.source.startswith("MBPP"):
-        unseen = [t for t in expected_texts(python_twin) if t not in record["prompt"]]
-        if unseen:
-            return f"a test expects text the prompt never showed: {unseen[0]!r}"
+        text = unguessable_text(python_twin, record["prompt"])
+        if text is not None:
+            return f"a test expects text the prompt never showed: {text!r}"
     return None
 
 
-def parse_fix(reply, code):
-    """The {"line", "fixed_line", ...} object in a reply, or None if it is not a usable one-line fix."""
+def parse_reply(reply):
+    """The JSON object in a reply, or {}."""
     match = re.search(r"\{.*\}", reply or "", re.DOTALL)
     try:
-        fix = json.loads(match.group(0)) if match else None
+        return json.loads(match.group(0)) if match else {}
     except json.JSONDecodeError:
-        return None
+        return {}
+
+
+def usable(fix, code):
+    """True if fix replaces exactly one line of code with one different statement."""
     if not isinstance(fix, dict) or not isinstance(fix.get("line"), int) or not isinstance(fix.get("fixed_line"), str):
-        return None
+        return False
     if not 1 <= fix["line"] <= len(code) or "\n" in fix["fixed_line"] or fix["fixed_line"] == code[fix["line"] - 1]:
-        return None
+        return False
     # Two statements squeezed onto one line with ';' is not a one-line fix (JavaScript ends lines with
     # one ';', and a for loop has two).
     bare = STRINGS.sub("", fix["fixed_line"]).rstrip().rstrip(";")
-    if ";" in bare and not re.match(r"\s*(\}\s*)?for\s*\(", bare):
-        return None
-    return fix
-
-
-def try_fix(ask, language, task, code, tests, error, instruction, sandbox):
-    """Asks for a one-line fix and runs the tests on it. Returns (fix, passed)."""
-    prompt = FIX_PROMPT.format(
-        language=language.capitalize(), task=task, error=error[-1500:] or "(none)", ask=instruction,
-        numbered="\n".join(f"{i:>2} | {line}" for i, line in enumerate(code, 1)),
-        tests="\n".join(tests), bug_types=", ".join(BUG_TYPES))
-    fix = parse_fix(ask(prompt), code)
-    if fix is None:
-        return None, False
-    fixed = code[: fix["line"] - 1] + [fix["fixed_line"]] + code[fix["line"]:]
-    return fix, run(language, fixed + list(tests), sandbox=sandbox)[0] == "pass"
+    return ";" not in bare or bool(re.match(r"\s*(\}\s*)?for\s*\(", bare))
 
 
 def judge(record, problem, ask, sandbox=True):
     """Returns (verdict, details): ("kept", fix) or ("rejected", reason)."""
-    code, tests, language = [*problem.imports, *record["code"]], list(problem.tests), record["language"]
+    code = [*problem.imports, *record["code"]]
+    hint = ""
+    for _ in range(2):  # one retry, told what was wrong with the first reply
+        fix = parse_reply(ask(question(record, problem, FIRST_FIX + hint + FIX_REPLY.format(bug_types=", ".join(BUG_TYPES)))))
+        if not usable(fix, code):
+            hint = " Your last reply was not a usable one-line fix."
+        elif passes(record, problem, fix, sandbox):
+            break
+        else:
+            hint = f" Replacing line {fix['line']} with `{fix['fixed_line']}` did not pass the tests."
+    else:
+        return "rejected", "no one-line fix found that passes every test"
+    other = second_fix(record, problem, fix, ask, sandbox)
+    if other:
+        return "rejected", (f"two right answers: line {fix['line']} `{fix['fixed_line'].strip()}` "
+                            f"or line {other['line']} `{other['fixed_line'].strip()}`")
+    return "kept", fix
+
+
+def small_edits(line, language):
+    """Every small edit of a line: delete it, swap one operator or word, or shift one number by one."""
+    indent = line[: len(line) - len(line.lstrip())]
+    edits = [indent + "pass" if language == "python" else ""]
+    for m in re.finditer(r"===|!==|==|!=|<=|>=|=>|->|//|\*\*|\+\+|--|\+=|-=|<|>|\+|-|\*|/|\b(?:\d+|\w+)\b", line):
+        token = m.group(0)
+        swaps = [str(int(token) + 1), str(int(token) - 1)] if token.isdecimal() else SWAPS.get(token, [])
+        edits += [line[: m.start()] + new + line[m.end():] for new in swaps]
+    return [e for e in dict.fromkeys(edits) if e.strip() != line.strip()]
+
+
+def second_fix(record, problem, fix, ask, sandbox=True):
+    """A fix on another line that passes every test too, or None if neither the small edits of every other
+    line nor ROUNDS rounds of the fixer's attempts find one."""
+    code, tried = [*problem.imports, *record["code"]], []
+    edits = [{"line": n, "fixed_line": e} for n, line in enumerate(code, 1) if n != fix["line"] and line.strip()
+             for e in small_edits(line, record["language"])]
+    with ThreadPoolExecutor(4) as pool:
+        for edit, passed in zip(edits, pool.map(lambda e: passes(record, problem, e, sandbox, timeout=3), edits)):
+            if passed:
+                return edit
+    for _ in range(ROUNDS):
+        text = OTHER_FIXES.format(line=fix["line"], fixed=fix["fixed_line"], tried="".join(
+            f"\nAlready tried, fails: line {t['line']} `{t['fixed_line']}`" for t in tried))
+        others = parse_reply(ask(question(record, problem, text))).get("fixes")
+        for other in others[:5] if isinstance(others, list) else []:
+            if usable(other, code) and other["line"] != fix["line"] and other not in tried:
+                if passes(record, problem, other, sandbox):
+                    return other
+                tried.append(other)
+    return None
+
+
+def question(record, problem, text):
     # MBPP: the first line. HumanEval: the whole stub with its docstring, minus the "reply with code" line.
     prompt = record["prompt"]
     task = prompt.rsplit("\n\n", 1)[0] if problem.source.startswith("HumanEval") else prompt.split("\n")[0]
-    fix, passed = try_fix(ask, language, task, code, tests, record["output"], FIRST_FIX, sandbox)
-    if fix and not passed:  # one retry, told the first fix didn't work
-        retry = f"{FIRST_FIX} Replacing line {fix['line']} with `{fix['fixed_line']}` did not pass the tests."
-        fix, passed = try_fix(ask, language, task, code, tests, record["output"], retry, sandbox)
-    if not passed:
-        return "rejected", "no one-line fix found that passes every test"
-    other, other_passed = try_fix(ask, language, task, code, tests, record["output"],
-                                  OTHER_FIX.format(line=fix["line"], fixed=fix["fixed_line"]), sandbox)
-    if other_passed and other["line"] != fix["line"]:
-        return "rejected", f"line {other['line']} can fix it too, so there are two right answers"
-    return "kept", fix
+    return FIX_PROMPT.format(
+        language=record["language"].capitalize(), task=task, error=record["output"][-1500:] or "(none)", ask=text,
+        numbered="\n".join(f"{i:>2} | {line}" for i, line in enumerate([*problem.imports, *record["code"]], 1)),
+        tests="\n".join(problem.tests))
+
+
+def passes(record, problem, fix, sandbox, timeout=10):
+    """True if every test passes once fix replaces its line."""
+    code = [*problem.imports, *record["code"]]
+    fixed = code[: fix["line"] - 1] + [fix["fixed_line"]] + code[fix["line"]:]
+    return run(record["language"], fixed + list(problem.tests), sandbox=sandbox, timeout=timeout)[0] == "pass"
 
 
 def snippet(record, problem, fix):
@@ -232,7 +289,7 @@ def gate(records, problems, ask, out, *, sandbox=True, log=print):
 def main(argv):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--runs", nargs="+", type=Path, required=True, help="run logs from pipeline.generate")
-    p.add_argument("--fixer", required=True, help="provider:model that suggests fixes, e.g. gemini:gemini-3.5-flash")
+    p.add_argument("--fixer", required=True, help="provider:model that suggests fixes, e.g. gemini:gemini-3.5-flash-lite")
     p.add_argument("--out", type=Path, required=True, help="folder for log.jsonl and snippets/, e.g. data/gate")
     p.add_argument("--thinking", choices=["low", "high"], help="Gemini thinking level (default: the model's own)")
     args = p.parse_args(argv)

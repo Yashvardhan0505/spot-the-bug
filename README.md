@@ -10,9 +10,10 @@ Every bug in the game is proven: its test fails on the code as shown and
 passes once that one line is fixed. CI checks this for every snippet on every
 push.
 
-**Status:** step 1 of 10, the generation pipeline, is done. Its first run
-(`data/runs/run-1.jsonl`) asked four free models 897 times and found 201
-wrong answers; step 2 filters them into puzzles, and the game comes in step 4.
+**Status:** step 2 of 10, the quality gate, is done. The first pipeline run
+asked four free models 897 times and found 201 wrong answers; the gate kept
+the 19 that exactly one line can fix. A bigger run comes next, to give human
+review (step 3) enough to pick 50 from. The game comes in step 4.
 
 ## The idea
 
@@ -54,7 +55,13 @@ python -m pipeline.generate --models groq:openai/gpt-oss-20b gemini:gemini-3.1-f
 python -m pipeline.generate --summary data/runs/run-1.jsonl
 ```
 
-It logs every attempt to the `--out` file, and running the same command
+Then the quality gate keeps the answers that exactly one line can fix:
+
+```sh
+python -m pipeline.gate --runs data/runs/run-1.jsonl --fixer gemini:gemini-3.5-flash-lite --out data/gate
+```
+
+Both log every result under `--out`, and running the same command
 again continues where it stopped (useful when a free daily limit runs out).
 How it works is in [docs/DESIGN.md](docs/DESIGN.md#the-generation-pipeline-step-1).
 
@@ -66,15 +73,16 @@ How it works is in [docs/DESIGN.md](docs/DESIGN.md#the-generation-pipeline-step-
 | [`schema/snippet.schema.json`](schema/snippet.schema.json) | The snippet format as a JSON Schema |
 | [`snippets/`](snippets) | One JSON file per snippet |
 | [`tools/check_snippets.py`](tools/check_snippets.py) | Checks each snippet: format, bug fails, fix passes |
-| [`pipeline/`](pipeline) | Problems, model clients, the Docker sandbox, and `generate` |
+| [`pipeline/`](pipeline) | Problems, model clients, the Docker sandbox, `generate` and `gate` |
 | [`problems/`](problems) | HumanEval and MBPP, with [credits](problems/CREDITS.md) |
 | `data/runs/` | One log per pipeline run: every attempt and its result |
+| `data/gate/` | The gate's log, and the draft snippets it kept |
 
 ## Roadmap
 
 - [x] Design: bug types, snippet format, 3 example snippets, CI
 - [x] Generation pipeline: AI models solve problems, hidden tests find the wrong answers
-- [ ] Quality gate: keep only bugs a one-line fix repairs
+- [x] Quality gate: keep only bugs a one-line fix repairs
 - [ ] Human review: 50 approved snippets across bug types, languages and difficulty
 - [ ] Game: React + TypeScript, click the line, pick the bug type, timer and score
 - [ ] Server and leaderboard, with answers never sent to the browser

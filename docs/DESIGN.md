@@ -147,16 +147,41 @@ with the same log skips what's done, so a run stopped by a daily limit
 continues where it stopped. The log is the evidence for the write-up on what
 AI code gets wrong, and the input to step 2.
 
+## The quality gate (step 2)
+
+`python -m pipeline.gate` turns wrong answers into draft snippets. A player
+gets one click, so a snippet is fair only if one line is wrong and no other
+line would do. For each candidate, in order:
+
+1. **Dropped unasked** if:
+   - its code is over 30 lines, or has under 3 lines of real code (then there
+     is only one line worth clicking);
+   - at least three models tried its problem and all failed: the test is
+     usually odd (`mbpp-415` wants a pair in one exact order the task never
+     asks for);
+   - a test expects text no model could know, such as `"Found a match!"`,
+     that is neither in the prompt nor built from the test's own input. Run 1
+     has these because its MBPP prompts showed only one test.
+2. **One line must fix it.** A model suggests a replacement for one line, and
+   the sandbox runs every test on it. It gets one retry. Two statements
+   joined with `;` don't count as one line.
+3. **No other line may fix it.** Two searches, both run in the sandbox:
+   - every small edit of every other line: delete it, swap an operator, shift
+     a number by one. This gives the same answer every time;
+   - the model's own attempts on other lines, up to five, three times over.
+     These can find bigger rewrites, but vary from run to run: three rounds
+     missed a second fix (`continue` to `pass`) that the small edits catch.
+
+The model only suggests; the sandbox decides. The gate doesn't prove that no
+other fix exists, only that these searches found none, and a fix is only as
+good as the tests it passes. Human review (step 3) judges both.
+
+Every decision and its reason goes to `data/gate/log.jsonl`; running the same
+command again continues where it stopped. Survivors go to
+`data/gate/snippets/` in the snippet format, with a drafted task, bug type
+and explanation. They are drafts: only step 3 moves one into `snippets/`.
+
 ## Not built yet
 
-The quality gate (step 2), the game (step 4) and the server (step 5) come
-later. The snippet format above is what they all share.
-
-Run 1 (`data/runs/run-1.jsonl`, 897 attempts, 201 candidates) was made
-before MBPP prompts showed every test, so step 2 must also drop:
-
-- a candidate that fails on a test its prompt didn't show and that expects
-  a text message (about 27 in run 1), and
-- every candidate of a problem that all models failed (10 problems in run
-  1): the test itself is usually odd, e.g. `mbpp-415` wants a pair in one
-  exact order the task never asks for.
+The game (step 4) and the server (step 5) come later. The snippet format
+above is what they all share.

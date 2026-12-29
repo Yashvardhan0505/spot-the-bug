@@ -1,0 +1,33 @@
+{
+  "id": "js-mbpp-835-allam-2-7b",
+  "public": {
+    "language": "javascript",
+    "task": "Write a function to find the slope of a line.",
+    "code": [
+      "function slope(x1, y1, x2, y2) {",
+      "  const diffX = x2 - x1;",
+      "  const diffY = y2 - y1;",
+      "  const avg = (diffX * diffY) / (Math.abs(diffX) + Math.abs(diffY));",
+      "  return avg;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 4,
+    "fixed_line": "  const avg = diffY / diffX;",
+    "bug_type": "logic",
+    "explanation": "The original code uses an incorrect formula involving products and absolute values to calculate the slope. Replacing it with the standard slope formula `diffY / diffX` correctly computes the vertical change divided by the horizontal change for any two points.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(slope(4, 2, 2, 5), -1.5);",
+      "assert.deepStrictEqual(slope(2, 4, 4, 6), 1);",
+      "assert.deepStrictEqual(slope(1, 2, 4, 2), 0);"
+    ],
+    "source": {
+      "problem": "MBPP/835",
+      "license": "Apache-2.0",
+      "model": "groq:allam-2-7b",
+      "date": "2026-12-21"
+    }
+  }
+}
