@@ -99,20 +99,20 @@ How it works is in [docs/DESIGN.md](docs/DESIGN.md#the-generation-pipeline-step-
 | `data/gate/` | The gate's log, and the draft snippets it kept |
 | [`data/review.json`](data/review.json) | What review decided about each draft, and why |
 | [`tools/apply_review.py`](tools/apply_review.py) | Turns approved drafts into `snippets/` |
-| [`tools/numbers.py`](tools/numbers.py) | Prints the pipeline's results from the logs |
+| [`tools/writeup_numbers.py`](tools/writeup_numbers.py) | Prints the pipeline's results from the logs |
 
 ## Roadmap
 
 - [x] Design: bug types, snippet format, 3 example snippets, CI
 - [x] Generation pipeline: AI models solve problems, hidden tests find the wrong answers
 - [x] Quality gate: keep only bugs a one-line fix repairs
-- [ ] Review: 50 approved snippets across bug types, languages and difficulty
+- [ ] Review: 50 approved snippets across bug types, languages and difficulty (22 so far)
 - [x] Game: React + TypeScript, click the line, pick the bug type, timer and score
 - [x] Server and leaderboard, with answers never sent to the browser early
 - [x] Polish: keyboard, phone, accessibility, daily round, stats page
 - [x] Tests: scoring, the API, and full rounds in a real browser, on every push
 - [ ] Online, with real players
-- [ ] Write-up of what AI code gets wrong
+- [ ] Write-up of what AI code gets wrong ([draft](docs/WRITEUP.md))
 
 ## Author
 

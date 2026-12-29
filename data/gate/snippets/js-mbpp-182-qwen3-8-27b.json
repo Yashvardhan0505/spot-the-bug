@@ -1,0 +1,35 @@
+{
+  "id": "js-mbpp-182-qwen3-8-27b",
+  "public": {
+    "language": "javascript",
+    "task": "Find uppercase, lowercase, special character and numeric values in a string using regex.",
+    "difficulty": "medium",
+    "code": [
+      "function find_character(str) {",
+      "    const uppercase = str.match(/[A-Z]/g) || [];",
+      "    const lowercase = str.match(/[a-z]/g) || [];",
+      "    const special = str.match(/[^A-Za-z0-9]/g) || [];",
+      "    const numeric = str.match(/[0-9]/g) || [];",
+      "    return [uppercase, lowercase, special, numeric];",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 6,
+    "fixed_line": "    return [uppercase, lowercase, numeric, special];",
+    "bug_type": "logic",
+    "explanation": "The function was returning the special characters and numeric arrays in the wrong order. For inputs containing numbers like 'Hithere2', it placed the number in the special category instead of the numeric category because the return array expected numeric third and special fourth.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(find_character(\"ThisIsGeeksforGeeks\"), [[\"T\", \"I\", \"G\", \"G\"], [\"h\", \"i\", \"s\", \"s\", \"e\", \"e\", \"k\", \"s\", \"f\", \"o\", \"r\", \"e\", \"e\", \"k\", \"s\"], [], []]);",
+      "assert.deepStrictEqual(find_character(\"Hithere2\"), [[\"H\"], [\"i\", \"t\", \"h\", \"e\", \"r\", \"e\"], [\"2\"], []]);",
+      "assert.deepStrictEqual(find_character(\"HeyFolks32\"), [[\"H\", \"F\"], [\"e\", \"y\", \"o\", \"l\", \"k\", \"s\"], [\"3\", \"2\"], []]);"
+    ],
+    "source": {
+      "problem": "MBPP/182",
+      "license": "Apache-2.0",
+      "model": "groq:qwen/qwen3.8-27b",
+      "date": "2026-12-29"
+    }
+  }
+}

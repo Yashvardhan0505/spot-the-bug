@@ -1,6 +1,6 @@
 """Prints the numbers for the write-up as Markdown, straight from the logs.
 
-    python tools/numbers.py
+    python tools/writeup_numbers.py
 
 Counts every attempt in data/runs/, what the gate decided about each wrong
 answer, and the bug types of the approved snippets. Snippets made for the

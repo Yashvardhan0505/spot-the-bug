@@ -88,5 +88,32 @@
     "bug_type": "logic",
     "task": "Return the share of negative numbers in a list, rounded to 2 decimals.",
     "explanation": "The share is right but never rounded: 4 negatives in 13 numbers give 0.3076923... instead of 0.31. round(..., 2) is missing."
+  },
+  "js-mbpp-182-qwen3-8-27b": {
+    "reject": "The task names special characters before digits and the code returns them in that order; the test wants the opposite."
+  },
+  "js-mbpp-351-qwen3-8-27b": {
+    "difficulty": "medium",
+    "bug_type": "logic",
+    "task": "Return the first item of a list that occurs exactly k times in it, or -1 if there is none. n is the length of the list.",
+    "explanation": "The count is checked while it is still growing, so an item is returned as soon as it has been seen k times, even if more follow. In [2, 3, 4, 3, 5, 7, 1, 2, 3, 5] with k = 2, it returns 3, which occurs three times, instead of 2. The check needs the item's full count."
+  },
+  "js-mbpp-686-qwen3-8-27b": {
+    "difficulty": "hard",
+    "bug_type": "wrong-api",
+    "task": "Count how often each number occurs in a list and return text like \"{4: 3, 5: 4, 6: 2}\", with the numbers in the order they first appear.",
+    "explanation": "A JavaScript object doesn't keep whole-number keys in the order they were added: Object.keys() returns them from small to large. For [7, 8, 8, 9, 4, ...] the text starts with 4 instead of 7. A Set keeps the order of first appearance."
+  },
+  "py-humaneval-158-allam-2-7b": {
+    "reject": "Several lines are wrong; the fix ignores them instead of repairing them."
+  },
+  "py-mbpp-612-allam-2-7b": {
+    "reject": "Both lines are wrong; the fix returns early so the second one never runs."
+  },
+  "py-mbpp-657-allam-2-7b": {
+    "reject": "The same bug as js-mbpp-657-allam-2-7b, which is already in the game."
+  },
+  "py-mbpp-823-allam-2-7b": {
+    "reject": "Two faults: re.search looks anywhere in the text, and the result is not the message the task wants."
   }
 }
