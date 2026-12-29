@@ -115,5 +115,39 @@
   },
   "py-mbpp-823-allam-2-7b": {
     "reject": "Two faults: re.search looks anywhere in the text, and the result is not the message the task wants."
+  },
+  "js-mbpp-138-gemini-3-1-flash-lite": {
+    "reject": "The fixed code is still wrong: it says yes to 5, which needs 1, the power the task leaves out."
+  },
+  "js-mbpp-346-gemini-3-1-flash-lite": {
+    "difficulty": "hard",
+    "bug_type": "off-by-one",
+    "task": "Return the Entringer number e(n, k): e(0, 0) = 1, e(n, 0) = 0 for n > 0, and e(n, k) = e(n, k-1) + e(n-1, n-k) for k from 1 to n.",
+    "fixed_line": "    if (k < 0 || k > n) return 0;",
+    "explanation": "k may go up to n, and n itself is included. The check k >= n returns 0 for e(n, n), one step too early, and the other values are built from those. e(1, 1) comes out as 0 instead of 1. It should be k > n."
+  },
+  "js-mbpp-351-llama3-1-8b": {
+    "reject": "Two faults: the parameters are in the wrong order, and the count is checked too early."
+  },
+  "js-mbpp-37-llama3-1-8b": {
+    "difficulty": "easy",
+    "bug_type": "logic",
+    "task": "Sort a mixed list: numbers first, from small to large, then strings in alphabetical order.",
+    "explanation": "When one item is a string and the other a number, a negative result puts a first. The line returns -1 when a is the string, so strings come before numbers, the opposite of the task."
+  },
+  "py-mbpp-211-gemma-4-26b-a4b-it": {
+    "reject": "The expected answer for n = 1 follows from a detail the task doesn't explain."
+  },
+  "py-mbpp-259-allam-2-7b": {
+    "reject": "The fix rewrites the whole answer on the last line instead of repairing the code."
+  },
+  "py-mbpp-314-llama3-1-8b": {
+    "reject": "The line above has the same bug; the tests just don't notice it."
+  },
+  "py-mbpp-389-allam-2-7b": {
+    "difficulty": "easy",
+    "bug_type": "logic",
+    "task": "Return the n-th Lucas number. The sequence starts 2, 1, 3, 4, 7: like Fibonacci, each number is the sum of the two before it.",
+    "explanation": "The first Lucas number, for n = 0, is 2, not 1. With 1 and 1 as the start, the function returns the Fibonacci numbers instead: find_lucas(3) gives 3, not 4."
   }
 }

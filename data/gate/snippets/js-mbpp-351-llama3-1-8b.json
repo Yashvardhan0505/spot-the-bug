@@ -1,0 +1,46 @@
+{
+  "id": "js-mbpp-351-llama3-1-8b",
+  "public": {
+    "language": "javascript",
+    "task": "Write a function to find the first element occurring k times in a given array.",
+    "difficulty": "medium",
+    "code": [
+      "function first_Element(lst, k, i) {",
+      "    let count_dict = {};",
+      "    for (let num of lst) {",
+      "        if (num in count_dict) {",
+      "            count_dict[num]++;",
+      "        } else {",
+      "            count_dict[num] = 1;",
+      "        }",
+      "        if (count_dict[num] === k) {",
+      "            return num;",
+      "        }",
+      "    }",
+      "    return -1; // return -1 if the element does not exist",
+      "}",
+      "",
+      "console.log(first_Element([0, 1, 2, 3, 4, 5], 6, 1));",
+      "console.log(first_Element([1, 2, 1, 3, 4], 5, 2));",
+      "console.log(first_Element([2, 3, 4, 3, 5, 7, 1, 2, 3, 5], 10, 2));"
+    ]
+  },
+  "secret": {
+    "faulty_line": 9,
+    "fixed_line": "        if (count_dict[num] !== k) {",
+    "bug_type": "logic",
+    "explanation": "To be written in review.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(first_Element([0, 1, 2, 3, 4, 5], 6, 1), 0);",
+      "assert.deepStrictEqual(first_Element([1, 2, 1, 3, 4], 5, 2), 1);",
+      "assert.deepStrictEqual(first_Element([2, 3, 4, 3, 5, 7, 1, 2, 3, 5], 10, 2), 2);"
+    ],
+    "source": {
+      "problem": "MBPP/351",
+      "license": "Apache-2.0",
+      "model": "ollama:llama3.1:8b",
+      "date": "2026-12-29"
+    }
+  }
+}

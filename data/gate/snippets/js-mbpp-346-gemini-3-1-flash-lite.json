@@ -1,0 +1,49 @@
+{
+  "id": "js-mbpp-346-gemini-3-1-flash-lite",
+  "public": {
+    "language": "javascript",
+    "task": "Write a function to find entringer number e(n, k).",
+    "difficulty": "medium",
+    "code": [
+      "function zigzag(n, k) {",
+      "  const memo = {};",
+      "",
+      "  function e(n, k) {",
+      "    if (n === 0) return k === 0 ? 1 : 0;",
+      "    if (k < 0 || k >= n) return 0;",
+      "    const key = `${n},${k}`;",
+      "    if (memo[key] !== undefined) return memo[key];",
+      "",
+      "    let res;",
+      "    if (k === 0) {",
+      "      res = 0;",
+      "    } else {",
+      "      res = e(n, k - 1) + e(n - 1, n - k);",
+      "    }",
+      "    memo[key] = res;",
+      "    return res;",
+      "  }",
+      "",
+      "  return e(n, k);",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 6,
+    "fixed_line": "",
+    "bug_type": "logic",
+    "explanation": "To be written in review.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(zigzag(4, 3), 5);",
+      "assert.deepStrictEqual(zigzag(4, 2), 4);",
+      "assert.deepStrictEqual(zigzag(3, 1), 1);"
+    ],
+    "source": {
+      "problem": "MBPP/346",
+      "license": "Apache-2.0",
+      "model": "gemini:gemini-3.1-flash-lite",
+      "date": "2026-12-20"
+    }
+  }
+}

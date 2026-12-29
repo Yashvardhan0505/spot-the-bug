@@ -238,6 +238,13 @@ def passes(record, problem, fix, sandbox, timeout=10):
     return run(record["language"], fixed + list(problem.tests), sandbox=sandbox, timeout=timeout)[0] == "pass"
 
 
+def without_examples(code):
+    """The code without the example calls some models add after their functions; they are not part of the answer."""
+    while code and re.fullmatch(r"|(print|console\.log)\(.*\);?|(//|#).*", code[-1]):
+        code = code[:-1]
+    return code
+
+
 def snippet(record, problem, fix):
     """The survivor in the snippet format; task, bug type and explanation are drafts for step 3."""
     model = re.sub(r"[^a-z0-9]+", "-", record["model"].split(":", 1)[-1].split("/")[-1].lower()).strip("-")
@@ -277,18 +284,23 @@ def gate(records, problems, ask, out, *, sandbox=True, edits_only=False, log=pri
             d = json.loads(line)
             done[(d["model"], d["problem"], d["language"])] = d["verdict"]
     by_key = {(p.id, p.language): p for p in problems}
+    later_path = out / "later.jsonl"  # candidates an --edits-only run already found no small fix for
+    later = set(map(tuple, map(json.loads, later_path.read_text(encoding="utf-8").splitlines()))) if later_path.exists() else set()
     all_failed = all_failed_problems(records)
     validator = Draft202012Validator(SCHEMA)
     kept = sum(v == "kept" for v in done.values())
     with log_path.open("a", encoding="utf-8", newline="\n") as f:
         for r in records:
             key = (r["model"], r["problem"], r["language"])
-            if r["result"] not in CANDIDATE or key in done:
+            if r["result"] not in CANDIDATE or key in done or (edits_only and key in later) or not r["code"]:
                 continue
+            r = {**r, "code": without_examples(r["code"])}
             problem = by_key[(r["problem"], r["language"])]
             reason = drop_reason(r, problem, by_key[(r["problem"], "python")], all_failed)
             verdict, details = ("rejected", reason) if reason else judge(r, problem, ask, sandbox, edits_only)
             if verdict == "later":
+                with later_path.open("a", encoding="utf-8", newline="\n") as g:
+                    g.write(json.dumps(key) + "\n")
                 continue
             entry = {"model": r["model"], "problem": r["problem"], "language": r["language"], "verdict": verdict,
                      "date": datetime.now(timezone.utc).strftime("%Y-%m-%d")}

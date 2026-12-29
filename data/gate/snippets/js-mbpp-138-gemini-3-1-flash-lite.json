@@ -1,0 +1,32 @@
+{
+  "id": "js-mbpp-138-gemini-3-1-flash-lite",
+  "public": {
+    "language": "javascript",
+    "task": "Write a function to check whether the given number can be represented as sum of non-zero powers of 2 or not.",
+    "difficulty": "medium",
+    "code": [
+      "function is_Sum_Of_Powers_Of_Two(n) {",
+      "  if (n <= 0) return false;",
+      "  return (n & (n + 1)) === 0;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 3,
+    "fixed_line": "  return (n & (n + 1)) !== 0;",
+    "bug_type": "logic",
+    "explanation": "To be written in review.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(is_Sum_Of_Powers_Of_Two(10), true);",
+      "assert.deepStrictEqual(is_Sum_Of_Powers_Of_Two(7), false);",
+      "assert.deepStrictEqual(is_Sum_Of_Powers_Of_Two(14), true);"
+    ],
+    "source": {
+      "problem": "MBPP/138",
+      "license": "Apache-2.0",
+      "model": "gemini:gemini-3.1-flash-lite",
+      "date": "2026-12-20"
+    }
+  }
+}

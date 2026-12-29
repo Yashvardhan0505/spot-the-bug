@@ -4,7 +4,7 @@
 
 data/review.json holds one decision per draft in data/gate/snippets/: either
 {"reject": "why"} or the approved wording {"difficulty", "bug_type", "task",
-"explanation"}. Approved drafts are written to snippets/; a rejected one is
+"explanation"}, plus "fixed_line" if the reviewer writes a better fix. Approved drafts are written to snippets/; a rejected one is
 removed from there. Exits 1 if a draft has no decision yet, and lists it.
 Then run tools/check_snippets.py: an approval never skips the proof.
 """
@@ -30,12 +30,14 @@ def apply(drafts, decisions, out):
             undecided.append(path.stem)
         elif "reject" in decision:
             target.unlink(missing_ok=True)
-        elif set(decision) != FIELDS:
+        elif set(decision) - {"fixed_line"} != FIELDS:
             raise SystemExit(f"{path.stem}: an approval needs exactly {', '.join(sorted(FIELDS))}")
         else:
             s = json.loads(path.read_text(encoding="utf-8"))
             s["public"].update(task=decision["task"], difficulty=decision["difficulty"])
             s["secret"].update(bug_type=decision["bug_type"], explanation=decision["explanation"])
+            if "fixed_line" in decision:
+                s["secret"]["fixed_line"] = decision["fixed_line"]
             target.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
             approved.append(path.stem)
     return approved, undecided

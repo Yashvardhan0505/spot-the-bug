@@ -130,6 +130,14 @@ class GateTest(unittest.TestCase):
     def test_edits_only_leaves_the_rest_for_later(self):
         kept = gate.gate([record(ONE_LINE_BUG)], [ADD], fixer(), self.out, sandbox=False, edits_only=True, log=lambda m: None)
         self.assertEqual((kept, (self.out / "log.jsonl").read_text(encoding="utf-8")), (0, ""))
+        self.assertEqual((self.out / "later.jsonl").read_text(encoding="utf-8").count("t-add"), 1)
+        kept, _ = self.judge(ONE_LINE_BUG, FIX, *NO_OTHERS)  # a normal run still judges it
+        self.assertEqual(kept, 1)
+
+    def test_example_calls_after_the_functions_are_removed(self):
+        code = ["def f(x):", "    print(x)", "", "# Test", "print(f(1))"]
+        self.assertEqual(gate.without_examples(code), code[:2])
+        self.assertEqual(gate.without_examples(["function f() {", "}", "console.log(f(1));"]), ["function f() {", "}"])
 
     def test_code_with_one_real_line_is_dropped_in_both_languages(self):
         for code in (["def add(a, b):", "    return a - b"], ["function add(a, b) {", "  return a - b;", "}"]):

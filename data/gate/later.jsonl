@@ -1,0 +1,4 @@
+["groq:allam-2-7b", "mbpp-909", "python"]
+["groq:allam-2-7b", "mbpp-117", "javascript"]
+["gemini:gemini-3.1-flash-lite", "mbpp-752", "javascript"]
+["groq:qwen/qwen3.8-27b", "mbpp-444", "python"]

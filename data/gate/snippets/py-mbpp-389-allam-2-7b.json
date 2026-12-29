@@ -1,0 +1,34 @@
+{
+  "id": "py-mbpp-389-allam-2-7b",
+  "public": {
+    "language": "python",
+    "task": "Write a function to find the n'th lucas number.",
+    "difficulty": "medium",
+    "code": [
+      "def find_lucas(n):",
+      "    if n == 0:",
+      "        return 1",
+      "    elif n == 1:",
+      "        return 1",
+      "    else:",
+      "        return find_lucas(n - 1) + find_lucas(n - 2)"
+    ]
+  },
+  "secret": {
+    "faulty_line": 3,
+    "fixed_line": "        return 2",
+    "bug_type": "logic",
+    "explanation": "To be written in review.",
+    "proof_test": [
+      "assert find_lucas(9) == 76",
+      "assert find_lucas(4) == 7",
+      "assert find_lucas(3) == 4"
+    ],
+    "source": {
+      "problem": "MBPP/389",
+      "license": "Apache-2.0",
+      "model": "groq:allam-2-7b",
+      "date": "2026-12-20"
+    }
+  }
+}

@@ -28,6 +28,11 @@ class ApplyReview(unittest.TestCase):
         self.assertEqual((s["public"]["task"], s["public"]["difficulty"]), ("Better task", "easy"))
         self.assertEqual((s["secret"]["bug_type"], s["secret"]["faulty_line"]), ("edge-case", 1))
 
+    def test_the_reviewer_can_write_a_better_fix(self):
+        apply(self.drafts, {"py-a": {**APPROVE, "fixed_line": "    return b"}}, self.out)
+        s = json.loads(next(self.out.glob("*.json")).read_text(encoding="utf-8"))
+        self.assertEqual(s["secret"]["fixed_line"], "    return b")
+
     def test_a_rejection_removes_a_snippet_approved_earlier(self):
         apply(self.drafts, {"py-a": APPROVE}, self.out)
         self.assertEqual(apply(self.drafts, {"py-a": {"reject": "unfair"}}, self.out), ([], []))

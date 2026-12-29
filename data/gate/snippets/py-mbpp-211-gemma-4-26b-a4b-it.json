@@ -1,0 +1,31 @@
+{
+  "id": "py-mbpp-211-gemma-4-26b-a4b-it",
+  "public": {
+    "language": "python",
+    "task": "Write a python function to count numbers whose oth and nth bits are set.",
+    "difficulty": "medium",
+    "code": [
+      "def count_Num(n):",
+      "    if n < 2:",
+      "        return 0",
+      "    return 1 << (n - 2)"
+    ]
+  },
+  "secret": {
+    "faulty_line": 3,
+    "fixed_line": "        return 1",
+    "bug_type": "logic",
+    "explanation": "To be written in review.",
+    "proof_test": [
+      "assert count_Num(2) == 1",
+      "assert count_Num(3) == 2",
+      "assert count_Num(1) == 1"
+    ],
+    "source": {
+      "problem": "MBPP/211",
+      "license": "Apache-2.0",
+      "model": "gemini:gemma-4-26b-a4b-it",
+      "date": "2026-12-20"
+    }
+  }
+}
