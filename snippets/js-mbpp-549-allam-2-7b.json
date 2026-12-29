@@ -1,0 +1,35 @@
+{
+  "id": "js-mbpp-549-allam-2-7b",
+  "public": {
+    "language": "javascript",
+    "task": "Return the sum of the fifth powers of the first n odd numbers (1, 3, 5, ...).",
+    "difficulty": "easy",
+    "code": [
+      "function odd_Num_Sum(n) {",
+      "  let sum = 0;",
+      "  for (let i = 1; i <= n; i += 2) {",
+      "    sum += Math.pow(i, 5);",
+      "  }",
+      "  return sum;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 3,
+    "fixed_line": "  for (let i = 1, count = 0; count < n; i += 2, count++) {",
+    "bug_type": "logic",
+    "explanation": "The loop stops when i passes n, so it adds the odd numbers up to n, not the first n of them. For n = 2 it adds only 1 and misses 3. The loop has to count how many numbers it has added.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(odd_Num_Sum(1), 1);",
+      "assert.deepStrictEqual(odd_Num_Sum(2), 244);",
+      "assert.deepStrictEqual(odd_Num_Sum(3), 3369);"
+    ],
+    "source": {
+      "problem": "MBPP/549",
+      "license": "Apache-2.0",
+      "model": "groq:allam-2-7b",
+      "date": "2026-12-20"
+    }
+  }
+}

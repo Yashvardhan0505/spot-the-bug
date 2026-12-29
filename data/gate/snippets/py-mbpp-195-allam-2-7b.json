@@ -3,6 +3,7 @@
   "public": {
     "language": "python",
     "task": "Find the first position of an element in a sorted array.",
+    "difficulty": "medium",
     "code": [
       "def first(arr, target, start, end):",
       "    while start <= end:",

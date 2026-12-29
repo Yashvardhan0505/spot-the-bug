@@ -3,6 +3,7 @@
   "public": {
     "language": "javascript",
     "task": "Write a function to find the first digit in factorial of a given number.",
+    "difficulty": "medium",
     "code": [
       "function first_Digit(num) {",
       "  let factorial = 1;",

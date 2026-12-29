@@ -3,6 +3,7 @@
   "public": {
     "language": "python",
     "task": "Write a function to find the sum of numbers in a list between a specified range of indices inclusive.",
+    "difficulty": "medium",
     "code": [
       "def sum_range_list(input_list, start, end):",
       "    result = 0",

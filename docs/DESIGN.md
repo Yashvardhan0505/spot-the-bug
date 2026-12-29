@@ -56,6 +56,7 @@ The split is in the file itself, so the server can only ever send
 | `id` | Same as the file name, e.g. `py-chunk-list` |
 | `public.language` | `python` or `javascript` |
 | `public.task` | What the code is meant to do, in one sentence |
+| `public.difficulty` | `easy`, `medium` or `hard`, set in review |
 | `public.code` | The code, one string per line (so line numbers are exact and diffs are readable) |
 | `secret.faulty_line` | Line number of the bug, counting from 1 |
 | `secret.fixed_line` | The whole line that replaces it, with indentation |
@@ -64,7 +65,7 @@ The split is in the file itself, so the server can only ever send
 | `secret.proof_test` | Lines of code run after `public.code`; an assertion fails if the code is wrong |
 | `secret.source.problem` | Where the task came from: `hand-written`, or a problem set and its ID (`HumanEval/12`) |
 | `secret.source.license` | The problem's license, e.g. `MIT`, so credits are kept |
-| `secret.source.model` | The AI model that wrote the code, e.g. `gemini-2.5-flash`, or `hand-written` |
+| `secret.source.model` | The AI model that wrote the code, e.g. `gemini-2.5-flash`, or `hand-written`: made for the game, not a model's answer from the pipeline |
 | `secret.source.date` | When the code was written or generated, `YYYY-MM-DD` |
 
 ## What the checker proves
@@ -180,6 +181,31 @@ Every decision and its reason goes to `data/gate/log.jsonl`; running the same
 command again continues where it stopped. Survivors go to
 `data/gate/snippets/` in the snippet format, with a drafted task, bug type
 and explanation. They are drafts: only step 3 moves one into `snippets/`.
+
+## Review (step 3)
+
+Tests can't judge fairness, so every draft gets a decision in
+[`data/review.json`](../data/review.json): approved, with the final task, bug
+type, difficulty and explanation, or rejected with the reason.
+`python tools/apply_review.py` turns the approved ones into `snippets/`, and
+the checker proves them again.
+
+A draft is rejected when:
+
+- the model did what the task said and the test wanted something else
+  (`mbpp-443` wants the smallest number for "largest negative number");
+- the fixed code still has a bug the tests miss;
+- a reader could fairly blame another line, or the fix isn't one they would
+  write there.
+
+The review may reword the task so that it says what the tests check. **The
+decisions so far are an AI-assisted first pass.** The maintainer's own
+review, which can overrule any of them, is still to come.
+
+The problem sets never produce `security` or `performance` bugs, so those
+come from examples made for the game. They are marked `hand-written`, are
+never shown as a model's answer, and are left out of the numbers on how
+models fail.
 
 ## Not built yet
 

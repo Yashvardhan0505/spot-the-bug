@@ -1,0 +1,33 @@
+{
+  "id": "py-mbpp-530-allam-2-7b",
+  "public": {
+    "language": "python",
+    "task": "Return the share of negative numbers in a list, rounded to 2 decimals.",
+    "difficulty": "easy",
+    "code": [
+      "def negative_count(arr):",
+      "    count_negatives = 0",
+      "    for num in arr:",
+      "        if num < 0:",
+      "            count_negatives += 1",
+      "    return count_negatives / len(arr)"
+    ]
+  },
+  "secret": {
+    "faulty_line": 6,
+    "fixed_line": "    return round(count_negatives / len(arr), 2)",
+    "bug_type": "logic",
+    "explanation": "The share is right but never rounded: 4 negatives in 13 numbers give 0.3076923... instead of 0.31. round(..., 2) is missing.",
+    "proof_test": [
+      "assert negative_count([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8])==0.31",
+      "assert negative_count([2, 1, 2, -1, -5, 6, 4, -3, -2, 3, 4, 6, 8])==0.31",
+      "assert negative_count([2, 4, -6, -9, 11, -12, 14, -5, 17])==0.44"
+    ],
+    "source": {
+      "problem": "MBPP/530",
+      "license": "Apache-2.0",
+      "model": "groq:allam-2-7b",
+      "date": "2026-12-20"
+    }
+  }
+}

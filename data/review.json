@@ -1,0 +1,92 @@
+{
+  "js-humaneval-130-gemini-3-1-flash-lite": {
+    "difficulty": "hard",
+    "bug_type": "logic",
+    "task": "Return the list tri(0)..tri(n), where tri(0) = 1, tri(1) = 3, tri(i) = 1 + i / 2 for even i, and tri(i) = tri(i-1) + tri(i-2) + tri(i+1) for odd i.",
+    "explanation": "The rule for odd i needs tri(i + 1), but the loop hasn't filled that slot yet, so res[i + 1] is undefined and the sum becomes NaN. Since i + 1 is even, its value can be computed directly: 1 + (i + 1) / 2."
+  },
+  "js-mbpp-248-gemini-3-1-flash-lite": {
+    "reject": "The original task says 'harmonic sum of n-1' and the code does that; the test disagrees with its own task."
+  },
+  "js-mbpp-318-gemini-3-1-flash-lite": {
+    "reject": "Only wrong because the test wants the volume rounded down, which the task never says."
+  },
+  "js-mbpp-336-gemma-4-26b-a4b-it": {
+    "reject": "Every month contains 28 days, so the task can be read the way the code reads it."
+  },
+  "js-mbpp-511-gemini-3-1-flash-lite": {
+    "difficulty": "medium",
+    "bug_type": "logic",
+    "task": "Split n into whole-number factors greater than 1 whose product is n, and return the smallest possible sum of those factors.",
+    "explanation": "factor1 and factor2 multiply to num, so their sum is the candidate. The line also subtracts num / factor2, which is just factor1 again, so one factor is never counted: for 12 the function returns 4 instead of 7 (2 + 2 + 3)."
+  },
+  "js-mbpp-549-allam-2-7b": {
+    "difficulty": "easy",
+    "bug_type": "logic",
+    "task": "Return the sum of the fifth powers of the first n odd numbers (1, 3, 5, ...).",
+    "explanation": "The loop stops when i passes n, so it adds the odd numbers up to n, not the first n of them. For n = 2 it adds only 1 and misses 3. The loop has to count how many numbers it has added."
+  },
+  "js-mbpp-611-allam-2-7b": {
+    "difficulty": "easy",
+    "bug_type": "logic",
+    "task": "Return the largest value in column n of a table given as a list of rows. Columns are counted from 0.",
+    "explanation": "slice(0, n) takes the columns before n and leaves column n itself out, so the function finds the largest value in the wrong columns. Each row should contribute exactly one value: arr[i][n]."
+  },
+  "js-mbpp-615-gemini-3-1-flash-lite": {
+    "reject": "Averages each row; the test wants columns, which the task never says, and the fix is not one a reader would write on that line."
+  },
+  "js-mbpp-657-allam-2-7b": {
+    "difficulty": "easy",
+    "bug_type": "logic",
+    "task": "Return the first digit of n factorial.",
+    "explanation": "% 10 gives the last digit of a number, not the first. 5! is 120, so the function returns 0 instead of 1. The first digit can be read from the number's text."
+  },
+  "js-mbpp-705-gemini-3-1-flash-lite": {
+    "difficulty": "medium",
+    "bug_type": "wrong-api",
+    "task": "Sort a list of lists by length, then by their values. The values can be numbers or strings.",
+    "explanation": "Subtracting works as a comparison only for numbers. For strings, 'python' - 'DBMS' is NaN, which sort() treats as 'equal', so lists of strings keep their old order. Comparing with < and > works for both."
+  },
+  "js-mbpp-755-gemini-3-1-flash-lite": {
+    "difficulty": "medium",
+    "bug_type": "edge-case",
+    "task": "Return the second smallest different number in a list, or null if there isn't one.",
+    "explanation": "secondSmallest starts as Infinity and stays that way when the list has no second different number, as in [2, 2]. The placeholder then leaks out as if it were an answer. It has to be turned into null."
+  },
+  "js-mbpp-835-allam-2-7b": {
+    "difficulty": "easy",
+    "bug_type": "logic",
+    "task": "Return the slope of the line through the points (x1, y1) and (x2, y2).",
+    "explanation": "The slope is the change in y divided by the change in x. This line multiplies the two changes and divides by their sum, which has nothing to do with the slope: for (4, 2) and (2, 5) it gives -1.2 instead of -1.5."
+  },
+  "js-mbpp-962-allam-2-7b": {
+    "difficulty": "easy",
+    "bug_type": "logic",
+    "task": "Return the sum of all even numbers from l to r, both included.",
+    "explanation": "Steps of 2 only stay on even numbers if the first one is even. When l is odd the loop adds the odd numbers instead: sum_Even(3, 8) adds 3 + 5 + 7. It has to start at the first even number, l + (l % 2)."
+  },
+  "py-mbpp-170-allam-2-7b": {
+    "difficulty": "easy",
+    "bug_type": "off-by-one",
+    "task": "Return the sum of the items of a list from index start to index end, both included.",
+    "explanation": "range() stops before its end, so the item at index end is never added. The range has to go to end + 1."
+  },
+  "py-mbpp-195-allam-2-7b": {
+    "reject": "The fault is the order of the parameters, not the search, and the fixed code still doesn't always find the first position."
+  },
+  "py-mbpp-243-gemini-3-1-flash-lite": {
+    "reject": "Only wrong because the test wants a count at the end of each tuple, which the task never says."
+  },
+  "py-mbpp-443-gemini-3-1-flash-lite": {
+    "reject": "max() is right for 'largest negative number'; the test means the smallest."
+  },
+  "py-mbpp-485-allam-2-7b": {
+    "reject": "The fixed code has a second bug the tests miss: is_greater compares numbers as text, so 9 beats 11."
+  },
+  "py-mbpp-530-allam-2-7b": {
+    "difficulty": "easy",
+    "bug_type": "logic",
+    "task": "Return the share of negative numbers in a list, rounded to 2 decimals.",
+    "explanation": "The share is right but never rounded: 4 negatives in 13 numbers give 0.3076923... instead of 0.31. round(..., 2) is missing."
+  }
+}

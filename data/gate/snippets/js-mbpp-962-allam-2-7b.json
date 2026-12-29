@@ -3,6 +3,7 @@
   "public": {
     "language": "javascript",
     "task": "Find the sum of all even natural numbers within the range l and r.",
+    "difficulty": "medium",
     "code": [
       "function sum_Even(l, r) {",
       "    let sum = 0;",

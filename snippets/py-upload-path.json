@@ -1,0 +1,38 @@
+{
+  "id": "py-upload-path",
+  "public": {
+    "language": "python",
+    "task": "Return the full path of an uploaded file, and refuse any name that points outside the upload folder.",
+    "difficulty": "hard",
+    "code": [
+      "import os",
+      "",
+      "def upload_path(folder, name):",
+      "    path = os.path.abspath(os.path.join(folder, name))",
+      "    if not path.startswith(os.path.abspath(folder)):",
+      "        raise ValueError(\"outside the upload folder\")",
+      "    return path"
+    ]
+  },
+  "secret": {
+    "faulty_line": 5,
+    "fixed_line": "    if not path.startswith(os.path.abspath(folder) + os.sep):",
+    "bug_type": "security",
+    "explanation": "startswith() compares text, not folders. '/srv/uploads-private/key' also starts with '/srv/uploads', so the name '../uploads-private/key' gets out of the folder. Adding the separator makes the check match whole folder names.",
+    "proof_test": [
+      "assert upload_path(\"/srv/uploads\", \"a.txt\") == os.path.abspath(\"/srv/uploads/a.txt\")",
+      "for bad in (\"../secret\", \"../uploads-private/key\"):",
+      "    try:",
+      "        upload_path(\"/srv/uploads\", bad)",
+      "    except ValueError:",
+      "        continue",
+      "    raise AssertionError(\"let through: \" + bad)"
+    ],
+    "source": {
+      "problem": "hand-written",
+      "license": "original",
+      "model": "hand-written",
+      "date": "2026-12-29"
+    }
+  }
+}

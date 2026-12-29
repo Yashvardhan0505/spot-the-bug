@@ -3,6 +3,7 @@
   "public": {
     "language": "python",
     "task": "Write a function to sort and format a list of tuples by the frequency of their first elements.",
+    "difficulty": "medium",
     "code": [
       "def sort_on_occurence(data):",
       "    from collections import OrderedDict",

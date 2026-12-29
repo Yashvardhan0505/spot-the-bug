@@ -1,0 +1,34 @@
+{
+  "id": "py-common-items",
+  "public": {
+    "language": "python",
+    "task": "Return the items of a that are also in b, in a's order. Both lists can hold 100,000 items.",
+    "difficulty": "easy",
+    "code": [
+      "def common_items(a, b):",
+      "    \"\"\"Return the items of a that are also in b, keeping a's order.\"\"\"",
+      "    wanted = list(b)",
+      "    result = []",
+      "    for item in a:",
+      "        if item in wanted:",
+      "            result.append(item)",
+      "    return result"
+    ]
+  },
+  "secret": {
+    "faulty_line": 3,
+    "fixed_line": "    wanted = set(b)",
+    "bug_type": "performance",
+    "explanation": "'in' on a list looks at the items one by one, so 100,000 items checked against 100,000 others takes billions of steps. A set finds an item in one step, and the rest of the code stays the same.",
+    "proof_test": [
+      "assert common_items([3, 1, 2], [2, 3]) == [3, 2]",
+      "assert common_items(range(100000), range(100000, 200000)) == []"
+    ],
+    "source": {
+      "problem": "hand-written",
+      "license": "original",
+      "model": "hand-written",
+      "date": "2026-12-29"
+    }
+  }
+}

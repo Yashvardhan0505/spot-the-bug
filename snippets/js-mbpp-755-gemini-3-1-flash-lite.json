@@ -1,0 +1,44 @@
+{
+  "id": "js-mbpp-755-gemini-3-1-flash-lite",
+  "public": {
+    "language": "javascript",
+    "task": "Return the second smallest different number in a list, or null if there isn't one.",
+    "difficulty": "medium",
+    "code": [
+      "function second_smallest(arr) {",
+      "  let smallest = Infinity;",
+      "  let secondSmallest = Infinity;",
+      "",
+      "  for (let i = 0; i < arr.length; i++) {",
+      "    const num = arr[i];",
+      "    if (num < smallest) {",
+      "      secondSmallest = smallest;",
+      "      smallest = num;",
+      "    } else if (num < secondSmallest && num !== smallest) {",
+      "      secondSmallest = num;",
+      "    }",
+      "  }",
+      "",
+      "  return secondSmallest;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 15,
+    "fixed_line": "  return secondSmallest === Infinity ? null : secondSmallest;",
+    "bug_type": "edge-case",
+    "explanation": "secondSmallest starts as Infinity and stays that way when the list has no second different number, as in [2, 2]. The placeholder then leaks out as if it were an answer. It has to be turned into null.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(second_smallest([1, 2, -8, -2, 0, -2]), -2);",
+      "assert.deepStrictEqual(second_smallest([1, 1, -0.5, 0, 2, -2, -2]), -0.5);",
+      "assert.deepStrictEqual(second_smallest([2, 2]), null);"
+    ],
+    "source": {
+      "problem": "MBPP/755",
+      "license": "Apache-2.0",
+      "model": "gemini:gemini-3.1-flash-lite",
+      "date": "2026-12-20"
+    }
+  }
+}

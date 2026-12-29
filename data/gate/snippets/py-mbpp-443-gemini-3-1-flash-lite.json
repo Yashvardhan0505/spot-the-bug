@@ -3,6 +3,7 @@
   "public": {
     "language": "python",
     "task": "Find the largest negative number from the given list.",
+    "difficulty": "medium",
     "code": [
       "def largest_neg(nums):",
       "    negatives = [n for n in nums if n < 0]",

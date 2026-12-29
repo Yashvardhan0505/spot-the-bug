@@ -3,6 +3,7 @@
   "public": {
     "language": "javascript",
     "task": "Write a function to find the slope of a line.",
+    "difficulty": "medium",
     "code": [
       "function slope(x1, y1, x2, y2) {",
       "  const diffX = x2 - x1;",

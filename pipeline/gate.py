@@ -222,6 +222,7 @@ def snippet(record, problem, fix):
     return {
         "id": sid,
         "public": {"language": record["language"], "task": str(fix.get("task", ""))[:200],
+                   "difficulty": "medium",  # a reviewer sets it in step 3
                    "code": [*problem.imports, *record["code"]]},
         "secret": {
             "faulty_line": fix["line"], "fixed_line": fix["fixed_line"],

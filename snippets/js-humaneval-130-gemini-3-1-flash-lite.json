@@ -1,0 +1,52 @@
+{
+  "id": "js-humaneval-130-gemini-3-1-flash-lite",
+  "public": {
+    "language": "javascript",
+    "task": "Return the list tri(0)..tri(n), where tri(0) = 1, tri(1) = 3, tri(i) = 1 + i / 2 for even i, and tri(i) = tri(i-1) + tri(i-2) + tri(i+1) for odd i.",
+    "difficulty": "hard",
+    "code": [
+      "function tri(n) {",
+      "    if (n === 0) return [1];",
+      "",
+      "    let res = new Array(n + 1);",
+      "    res[0] = 1;",
+      "    res[1] = 3;",
+      "",
+      "    for (let i = 2; i <= n; i++) {",
+      "        if (i % 2 === 0) {",
+      "            res[i] = 1 + (i / 2);",
+      "        } else {",
+      "            res[i] = res[i - 1] + res[i - 2] + res[i + 1];",
+      "        }",
+      "    }",
+      "",
+      "    return res;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 12,
+    "fixed_line": "            res[i] = res[i - 1] + res[i - 2] + (1 + (i + 1) / 2);",
+    "bug_type": "logic",
+    "explanation": "The rule for odd i needs tri(i + 1), but the loop hasn't filled that slot yet, so res[i + 1] is undefined and the sum becomes NaN. Since i + 1 is even, its value can be computed directly: 1 + (i + 1) / 2.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(tri(3), [1, 3, 2.0, 8.0]);",
+      "assert.deepStrictEqual(tri(4), [1, 3, 2.0, 8.0, 3.0]);",
+      "assert.deepStrictEqual(tri(5), [1, 3, 2.0, 8.0, 3.0, 15.0]);",
+      "assert.deepStrictEqual(tri(6), [1, 3, 2.0, 8.0, 3.0, 15.0, 4.0]);",
+      "assert.deepStrictEqual(tri(7), [1, 3, 2.0, 8.0, 3.0, 15.0, 4.0, 24.0]);",
+      "assert.deepStrictEqual(tri(8), [1, 3, 2.0, 8.0, 3.0, 15.0, 4.0, 24.0, 5.0]);",
+      "assert.deepStrictEqual(tri(9), [1, 3, 2.0, 8.0, 3.0, 15.0, 4.0, 24.0, 5.0, 35.0]);",
+      "assert.deepStrictEqual(tri(20), [1, 3, 2.0, 8.0, 3.0, 15.0, 4.0, 24.0, 5.0, 35.0, 6.0, 48.0, 7.0, 63.0, 8.0, 80.0, 9.0, 99.0, 10.0, 120.0, 11.0]);",
+      "assert.deepStrictEqual(tri(0), [1]);",
+      "assert.deepStrictEqual(tri(1), [1, 3]);"
+    ],
+    "source": {
+      "problem": "HumanEval/130",
+      "license": "MIT",
+      "model": "gemini:gemini-3.1-flash-lite",
+      "date": "2026-12-20"
+    }
+  }
+}

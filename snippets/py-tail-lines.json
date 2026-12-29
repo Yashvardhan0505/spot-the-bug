@@ -3,6 +3,7 @@
   "public": {
     "language": "python",
     "task": "Return the last n lines of a text, or every line if it has fewer than n.",
+    "difficulty": "hard",
     "code": [
       "def tail(text, n):",
       "    \"\"\"Return the last n lines of text, or every line if there are fewer than n.\"\"\"",

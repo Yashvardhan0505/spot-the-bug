@@ -1,0 +1,34 @@
+{
+  "id": "js-mbpp-835-allam-2-7b",
+  "public": {
+    "language": "javascript",
+    "task": "Return the slope of the line through the points (x1, y1) and (x2, y2).",
+    "difficulty": "easy",
+    "code": [
+      "function slope(x1, y1, x2, y2) {",
+      "  const diffX = x2 - x1;",
+      "  const diffY = y2 - y1;",
+      "  const avg = (diffX * diffY) / (Math.abs(diffX) + Math.abs(diffY));",
+      "  return avg;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 4,
+    "fixed_line": "  const avg = diffY / diffX;",
+    "bug_type": "logic",
+    "explanation": "The slope is the change in y divided by the change in x. This line multiplies the two changes and divides by their sum, which has nothing to do with the slope: for (4, 2) and (2, 5) it gives -1.2 instead of -1.5.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(slope(4, 2, 2, 5), -1.5);",
+      "assert.deepStrictEqual(slope(2, 4, 4, 6), 1);",
+      "assert.deepStrictEqual(slope(1, 2, 4, 2), 0);"
+    ],
+    "source": {
+      "problem": "MBPP/835",
+      "license": "Apache-2.0",
+      "model": "groq:allam-2-7b",
+      "date": "2026-12-21"
+    }
+  }
+}

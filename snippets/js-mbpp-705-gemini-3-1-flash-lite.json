@@ -1,0 +1,41 @@
+{
+  "id": "js-mbpp-705-gemini-3-1-flash-lite",
+  "public": {
+    "language": "javascript",
+    "task": "Sort a list of lists by length, then by their values. The values can be numbers or strings.",
+    "difficulty": "medium",
+    "code": [
+      "function sort_sublists(arr) {",
+      "  return arr.sort((a, b) => {",
+      "    if (a.length !== b.length) {",
+      "      return a.length - b.length;",
+      "    }",
+      "    for (let i = 0; i < a.length; i++) {",
+      "      if (a[i] !== b[i]) {",
+      "        return a[i] - b[i];",
+      "      }",
+      "    }",
+      "    return 0;",
+      "  });",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 8,
+    "fixed_line": "        return a[i] < b[i] ? -1 : a[i] > b[i] ? 1 : 0;",
+    "bug_type": "wrong-api",
+    "explanation": "Subtracting works as a comparison only for numbers. For strings, 'python' - 'DBMS' is NaN, which sort() treats as 'equal', so lists of strings keep their old order. Comparing with < and > works for both.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(sort_sublists([[2], [0], [1, 3], [0, 7], [9, 11], [13, 15, 17]]), [[0], [2], [0, 7], [1, 3], [9, 11], [13, 15, 17]]);",
+      "assert.deepStrictEqual(sort_sublists([[1], [2, 3], [4, 5, 6], [7], [10, 11]]), [[1], [7], [2, 3], [10, 11], [4, 5, 6]]);",
+      "assert.deepStrictEqual(sort_sublists([[\"python\"], [\"java\", \"C\", \"C++\"], [\"DBMS\"], [\"SQL\", \"HTML\"]]), [[\"DBMS\"], [\"python\"], [\"SQL\", \"HTML\"], [\"java\", \"C\", \"C++\"]]);"
+    ],
+    "source": {
+      "problem": "MBPP/705",
+      "license": "Apache-2.0",
+      "model": "gemini:gemini-3.1-flash-lite",
+      "date": "2026-12-20"
+    }
+  }
+}
