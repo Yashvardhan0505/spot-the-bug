@@ -235,6 +235,10 @@ doesn't restart it. Marking an answer is one transaction whose primary key is
 50 for the bug type. Without the right line, nothing. There is no time limit,
 so people who read slowly or use a screen reader can still finish.
 
+**A mixed round.** At most 3 of the 10 snippets have the same bug type. Most
+snippets are `logic` bugs, so without the limit that would nearly always be a
+good guess.
+
 **The daily round** is picked from the date (UTC), so it is the same for
 everyone, and a database index allows one per player and day.
 
