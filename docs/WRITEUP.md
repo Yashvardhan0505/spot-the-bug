@@ -82,7 +82,7 @@ to decide.
 
 This is not a ranking. Free limits meant each model got a different number of
 problems, not all the same ones, and the wrong answers include the faulty tests
-above. The one safe reading is that the smallest model, allam-2-7b, failed far
+above. The one safe reading is that allam-2-7b, a small 7B model, failed far
 more often, and was the only one whose code was sometimes broken as written.
 
 ## What people miss
