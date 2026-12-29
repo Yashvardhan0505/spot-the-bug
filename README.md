@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/Yashvardhan0505/spot-the-bug/actions/workflows/ci.yml/badge.svg)](https://github.com/Yashvardhan0505/spot-the-bug/actions/workflows/ci.yml)
 
+**[Play it](https://spot-the-bug.yashvardhansingh053.workers.dev)**
+
 A web game about AI-written code. You see a short snippet that an AI model
 wrote, with exactly one bug in it. Click the faulty line, name the kind of
 bug, and see the test that proves it.
@@ -12,8 +14,7 @@ push.
 
 ![A finished question: the faulty line in red, the fix in green, and the explanation](docs/screenshot.png)
 
-**Status:** the game, its server, leaderboard and daily round work and are
-tested, but it isn't online yet. The snippets have had an AI-assisted first
+**Status:** the game is online, with 22 snippets so far. The snippets have had an AI-assisted first
 review; the maintainer's own review is still to come.
 
 ## The idea
@@ -111,7 +112,8 @@ How it works is in [docs/DESIGN.md](docs/DESIGN.md#the-generation-pipeline-step-
 - [x] Server and leaderboard, with answers never sent to the browser early
 - [x] Polish: keyboard, phone, accessibility, daily round, stats page
 - [x] Tests: scoring, the API, and full rounds in a real browser, on every push
-- [ ] Online, with real players
+- [x] Online
+- [ ] Real players, at least 30
 - [ ] Write-up of what AI code gets wrong ([draft](docs/WRITEUP.md))
 
 ## Author

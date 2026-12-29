@@ -10,12 +10,16 @@ Run these in the `game` folder, one at a time:
 2. `npx wrangler login` opens the browser to sign in to Cloudflare.
 3. `npx wrangler d1 create spot-the-bug` creates the database and prints its
    `database_id`. If it offers to edit the config for you, say no.
-4. Put that id into `wrangler.jsonc` in place of the zeros. It isn't a
+4. Put that id into `wrangler.jsonc` in place of the one there. It isn't a
    secret, so it can be committed.
-5. `npm run deploy` builds the game, creates the tables and prints the
+5. On a new account, open Workers & Pages in the Cloudflare dashboard once.
+   That gives the account its `workers.dev` name, which is part of the
+   address. You can change it there.
+6. `npm run deploy` builds the game, creates the tables and prints the
    address, like `https://spot-the-bug.<your-name>.workers.dev`.
 
-Then play a round on your phone and check the leaderboard.
+The first time, the address can take a few minutes to work while Cloudflare
+makes its certificate. Then play a round on your phone and check the leaderboard.
 
 **Updating:** `npm run deploy` again. Rounds and scores stay. New snippets
 change that day's daily round for people who haven't started it, so deploy
