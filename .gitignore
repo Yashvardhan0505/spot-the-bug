@@ -7,3 +7,10 @@ __pycache__/
 *.pyc
 .venv/
 node_modules/
+
+# Built from snippets/, holds the answers
+game/worker/snippets.json
+game/dist/
+.wrangler/
+game/test-results/
+game/playwright-report/
