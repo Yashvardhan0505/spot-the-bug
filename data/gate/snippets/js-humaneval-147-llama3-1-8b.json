@@ -1,0 +1,46 @@
+{
+  "id": "js-humaneval-147-llama3-1-8b",
+  "public": {
+    "language": "javascript",
+    "task": "Write a JavaScript function named `get_max_triples` for the task below. It is described as a Python stub; keep the same name and the same parameters in the same order. Use plain JavaScript (Node.js) w",
+    "difficulty": "medium",
+    "code": [
+      "function get_max_triples(n) {",
+      "    let a = new Array(n).fill(0);",
+      "    for (let i = 0; i < n; i++) {",
+      "        a[i] = i * i - i + 1;",
+      "    }",
+      "    let count = 0;",
+      "    for (let i = 0; i < n - 2; i++) {",
+      "        for (let j = i + 1; j < n - 1; j++) {",
+      "            for (let k = j + 1; k < n; k++) {",
+      "                if ((a[i] + a[j] + a[k]) % 3 === 0) {",
+      "                    count++;",
+      "                }",
+      "            }",
+      "        }",
+      "    }",
+      "    return count;",
+      "}"
+    ]
+  },
+  "secret": {
+    "faulty_line": 4,
+    "fixed_line": "        a[i] = i * i + i + 1;",
+    "bug_type": "logic",
+    "explanation": "To be written in review.",
+    "proof_test": [
+      "const assert = require(\"node:assert\");",
+      "assert.deepStrictEqual(get_max_triples(5), 1);",
+      "assert.deepStrictEqual(get_max_triples(6), 4);",
+      "assert.deepStrictEqual(get_max_triples(10), 36);",
+      "assert.deepStrictEqual(get_max_triples(100), 53361);"
+    ],
+    "source": {
+      "problem": "HumanEval/147",
+      "license": "MIT",
+      "model": "ollama:llama3.1:8b",
+      "date": "2026-12-29"
+    }
+  }
+}

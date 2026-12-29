@@ -189,5 +189,8 @@
   },
   "py-mbpp-914-llama3-1-8b": {
     "reject": "The fix is still wrong: it says yes to any text with an even length."
+  },
+  "js-mbpp-630-llama3-1-8b": {
+    "reject": "The prompt never said to include the point itself, so leaving it out is a fair reading, not a bug."
   }
 }
