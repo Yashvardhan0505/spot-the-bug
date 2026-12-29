@@ -207,7 +207,45 @@ come from examples made for the game. They are marked `hand-written`, are
 never shown as a model's answer, and are left out of the numbers on how
 models fail.
 
-## Not built yet
+## The game and its server (steps 4 to 7)
 
-The game (step 4) and the server (step 5) come later. The snippet format
-above is what they all share.
+Everything is in `game/`: a React page (`src/`), a Cloudflare Worker with a
+D1 (SQLite) database (`worker/`), and the types both share (`shared/api.ts`).
+One Worker serves both, so there is one thing to deploy. The game never
+calls an AI model.
+
+| Call | Does |
+|---|---|
+| `POST /api/rounds` | Starts a random or daily round of 10 snippets |
+| `POST /api/rounds/<id>/next` | The round and its current question; safe to repeat, so a reload continues |
+| `POST /api/rounds/<id>/answer` | Marks a line and bug type, and only then sends the explanation |
+| `POST /api/rounds/<id>/name` | Puts a finished round on the leaderboard, once |
+| `GET /api/leaderboard`, `GET /api/stats` | The two public tables |
+
+**Answers stay on the server.** Snippets are bundled into the Worker, never
+into the page; a question holds only the `public` fields. Tests check the
+API's replies, the browser's traffic during a full round, and the built files.
+
+**The server keeps the score and the clock.** The browser sends only a line
+and a bug type. A question's clock starts when it is first sent, and a reload
+doesn't restart it. Marking an answer is one transaction whose primary key is
+(round, question), so two answers at the same moment count once.
+
+**Points.** 100 for the line, up to 50 for speed (gone after 60 seconds) and
+50 for the bug type. Without the right line, nothing. There is no time limit,
+so people who read slowly or use a screen reader can still finish.
+
+**The daily round** is picked from the date (UTC), so it is the same for
+everyone, and a database index allows one per player and day.
+
+**What this doesn't stop.** Players have no accounts, only a random id in
+their browser. Someone who clears it can play the daily again, and someone
+who opens this repository can read the answers. That is fine for a game with
+nothing to win. Requests are limited to 120 a minute per address.
+
+**Stats** count only a player's first answer to each snippet, because by the
+second time they have seen the solution.
+
+**Accessibility.** Code lines and bug types are plain radio buttons, so
+arrow keys, touch and screen readers work without custom code. An automatic
+checker (axe) runs on every screen, and on the playing screens in dark mode.

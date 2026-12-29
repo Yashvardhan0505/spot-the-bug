@@ -10,10 +10,11 @@ Every bug in the game is proven: its test fails on the code as shown and
 passes once that one line is fixed. CI checks this for every snippet on every
 push.
 
-**Status:** step 2 of 10, the quality gate, is done. The first pipeline run
-asked four free models 897 times and found 201 wrong answers; the gate kept
-the 19 that exactly one line can fix. A bigger run comes next, to give human
-review (step 3) enough to pick 50 from. The game comes in step 4.
+![A finished question: the faulty line in red, the fix in green, and the explanation](docs/screenshot.png)
+
+**Status:** the game, its server, leaderboard and daily round work and are
+tested, but it isn't online yet. The snippets have had an AI-assisted first
+review; the maintainer's own review is still to come.
 
 ## The idea
 
@@ -21,17 +22,35 @@ review (step 3) enough to pick 50 from. The game comes in step 4.
    on their answers. Wrong answers become bug candidates.
 2. A quality gate keeps a candidate only if replacing one line makes every
    test pass. That proves there is exactly one faulty line.
-3. A human reviews each survivor for fairness, writes the explanation and
-   tags the bug type.
+3. Review rejects what is unfair and settles the task, explanation and bug
+   type. Every decision and its reason is in
+   [`data/review.json`](data/review.json).
 4. The game shows the code; the answers stay on the server.
 
-## Try the checker
+Models asked to solve these problems never made a `security` or
+`performance` bug, so those snippets are examples made for the game. The game
+says which is which after each answer.
 
-Needs Python 3.12+ and Node.js 20+.
+## Play it on your computer
+
+Needs Node.js 24+. No account or key.
 
 ```sh
 git clone https://github.com/Yashvardhan0505/spot-the-bug.git
-cd spot-the-bug
+cd spot-the-bug/game
+npm ci
+npm start      # then open http://localhost:8787
+```
+
+`npm test` checks the scoring and the API; `npm run e2e` plays full rounds in
+Chrome. To put it online, see [docs/DEPLOY.md](docs/DEPLOY.md).
+
+## Try the checker
+
+Needs Python 3.12+, Node.js 20+ and [Docker](https://docs.docker.com/get-docker/)
+running: code written by a model only ever runs in a sandbox.
+
+```sh
 pip install -r requirements.txt
 python tools/check_snippets.py      # every snippet's bug is real and its fix works
 python -m unittest discover tests   # the checker rejects bad snippets; the pipeline's tests
@@ -73,21 +92,27 @@ How it works is in [docs/DESIGN.md](docs/DESIGN.md#the-generation-pipeline-step-
 | [`schema/snippet.schema.json`](schema/snippet.schema.json) | The snippet format as a JSON Schema |
 | [`snippets/`](snippets) | One JSON file per snippet |
 | [`tools/check_snippets.py`](tools/check_snippets.py) | Checks each snippet: format, bug fails, fix passes |
+| [`game/`](game) | The game: React page, Cloudflare Worker, database, tests |
 | [`pipeline/`](pipeline) | Problems, model clients, the Docker sandbox, `generate` and `gate` |
 | [`problems/`](problems) | HumanEval and MBPP, with [credits](problems/CREDITS.md) |
 | `data/runs/` | One log per pipeline run: every attempt and its result |
 | `data/gate/` | The gate's log, and the draft snippets it kept |
+| [`data/review.json`](data/review.json) | What review decided about each draft, and why |
+| [`tools/apply_review.py`](tools/apply_review.py) | Turns approved drafts into `snippets/` |
+| [`tools/numbers.py`](tools/numbers.py) | Prints the pipeline's results from the logs |
 
 ## Roadmap
 
 - [x] Design: bug types, snippet format, 3 example snippets, CI
 - [x] Generation pipeline: AI models solve problems, hidden tests find the wrong answers
 - [x] Quality gate: keep only bugs a one-line fix repairs
-- [ ] Human review: 50 approved snippets across bug types, languages and difficulty
-- [ ] Game: React + TypeScript, click the line, pick the bug type, timer and score
-- [ ] Server and leaderboard, with answers never sent to the browser
-- [ ] Polish: keyboard, phone, accessibility, daily challenge
-- [ ] Tests end to end, deploy, real players, and a write-up of what AI code gets wrong
+- [ ] Review: 50 approved snippets across bug types, languages and difficulty
+- [x] Game: React + TypeScript, click the line, pick the bug type, timer and score
+- [x] Server and leaderboard, with answers never sent to the browser early
+- [x] Polish: keyboard, phone, accessibility, daily round, stats page
+- [x] Tests: scoring, the API, and full rounds in a real browser, on every push
+- [ ] Online, with real players
+- [ ] Write-up of what AI code gets wrong
 
 ## Author
 
