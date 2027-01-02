@@ -116,6 +116,11 @@ How it works is in [docs/DESIGN.md](docs/DESIGN.md#the-generation-pipeline-step-
 - [ ] Real players, at least 30
 - [ ] Write-up of what AI code gets wrong ([draft](docs/WRITEUP.md))
 
+## Licence
+
+The code is under the [MIT licence](LICENSE). The HumanEval and MBPP problems, and the snippets
+made from them, keep their own licences: see the [credits](problems/CREDITS.md).
+
 ## Author
 
 Built by **Yashvardhan Singh** ([@Yashvardhan0505](https://github.com/Yashvardhan0505)).
